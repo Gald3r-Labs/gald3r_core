@@ -33,7 +33,7 @@ per-platform quick-start matrix.
 | `gald3r sessions` | List the local gald3r chat sessions for this directory. |
 | `gald3r status` | See where your project actually stands at a glance â€” task/bug counts, completion %, what's blocked and why, and what's waiting on you (`--min-severity N`, `--json`). |
 | `gald3r --version` | Print the CLI version, the schema/rel version this binary writes, and a build fingerprint (short commit + commit time, `+dirty` when applicable). |
-| `gald3r version-check` | Find out if a newer gald3r is available â€” run `gald3r login` first for a live answer; otherwise degrades honestly to an offline message rather than guessing. |
+| `gald3r version-check` | Find out if a newer gald3r is available â€” checks the public GitHub releases (no sign-in needed), then world_tree as a fallback; degrades honestly to an offline/unknown message rather than guessing. |
 
 **Upgraded the `gald3r` binary and a project now looks stale?** `gald3r upgrade-project` runs
 the full refresh sequence for you â€” overlay reinstall, schema migration, validation, database
