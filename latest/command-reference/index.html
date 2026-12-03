@@ -1,0 +1,1733 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="End-user documentation for the gald3r CLI -- install, core concepts, task/ bug workflow, autopilot, multi-project coordination, memory, plugins, and the full command reference.">
+      
+      
+      
+        <link rel="canonical" href="https://docs.gald3r.ai/6/command-reference/">
+      
+      
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.19">
+    
+    
+      
+        <title>Release command reference - gald3r_core Product Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#release-command-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="gald3r_core Product Docs" class="md-header__button md-logo" aria-label="gald3r_core Product Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gald3r_core Product Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Release command reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Gald3r-Labs/gald3r" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Gald3r-Labs/gald3r
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Install
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../upgrade-from-v5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Upgrade from version 5
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Project workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../quickstart/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Quickstart
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../first-project/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  First Project Walkthrough
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../concepts/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Concepts
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../commands/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Commands
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../skills/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Skills
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../agents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Agents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../verbs/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Verbs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../crash/" class="md-tabs__link">
+          
+  
+  
+  CRASH Explained
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../task-bug-workflow/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Task & Bug Workflow
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../autopilot/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Autopilot
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../worktree-lanes/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Worktree Lanes
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../platform-usage/" class="md-tabs__link">
+          
+  
+  
+  Platforms
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../coordination/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Multi-Project Coordination
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../memory/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Memory & Vault
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../providers/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Models & Providers
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../local-ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Local AI (Ollama, LM Studio)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../plugins/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Plugins & Skill Packs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../longship/" class="md-tabs__link">
+          
+  
+  
+  Other gald3r Apps
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../troubleshooting/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="gald3r_core Product Docs" class="md-nav__button md-logo" aria-label="gald3r_core Product Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gald3r_core Product Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Gald3r-Labs/gald3r" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Gald3r-Labs/gald3r
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Install
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upgrade-from-v5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Upgrade from version 5
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Project workflows
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Quickstart
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    First Project Walkthrough
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Commands
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Skills
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Agents
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verbs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Verbs
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    CRASH Explained
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            CRASH Explained
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../crash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/crash/rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Rules
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/crash/hooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Hooks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../task-bug-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Task & Bug Workflow
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../autopilot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Autopilot
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../worktree-lanes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Worktree Lanes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_16" >
+        
+          
+          <label class="md-nav__link" for="__nav_16" id="__nav_16_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Platforms
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_16">
+            <span class="md-nav__icon md-icon"></span>
+            Platforms
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Using gald3r With Your Platform
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Platform Setup by Tool
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Platform Support Matrix
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coordination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Multi-Project Coordination
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Memory & Vault
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Models & Providers
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Local AI (Ollama, LM Studio)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Plugins & Skill Packs
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Other gald3r Apps
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
+            <span class="md-nav__icon md-icon"></span>
+            Other gald3r Apps
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../longship/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Longship (Terminal UI)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../throne/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Throne (Desktop App)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="release-command-reference">Release command reference<a class="headerlink" href="#release-command-reference" title="Permanent link">&para;</a></h1>
+<p>The v6 CLI registers 981 command paths beneath <code>gald3r</code>, including command groups and hidden compatibility entries. The 161 groups below cover visible paths. Aliases and flags do not count as commands.</p>
+<p><a href="../install/">Install</a> · <a href="../upgrade-from-v5/">Upgrade from v5</a> · <a href="../cli/changes/">Changes since v5.1.5</a></p>
+<ul>
+<li><a href="../cli/ref-acp/"><code>gald3r acp</code></a> — Stdio&lt;-&gt;resident ACP bridge for editors (Zed and other ACP hosts) -- no separate agent process per editor session.</li>
+<li><a href="../cli/ref-adr/"><code>gald3r adr</code></a> — Record an architecture decision with its context, alternatives, and consequences (ADRS.md).</li>
+<li><a href="../cli/ref-agent/"><code>gald3r agent</code></a> — Define an agent's behavior -- tools, prompts, guardrails -- in a plain YAML spec file, then run it.</li>
+<li><a href="../cli/ref-auth/"><code>gald3r auth</code></a> — world_tree authentication maintenance (identity reconciliation).</li>
+<li><a href="../cli/ref-autoclaim/"><code>gald3r autoclaim</code></a> — Autonomously pick, claim, and work eligible tasks off the local board.</li>
+<li><a href="../cli/ref-autopilot/"><code>gald3r autopilot</code></a> — Drain a work queue (or run the g-go-go outer loop) unattended.</li>
+<li><a href="../cli/ref-backup/"><code>gald3r backup</code></a> — Back up the board: a verified backup of the local database that holds every project's board (before the switch: the old sqlite board and the .gald3r tree).</li>
+<li><a href="../cli/ref-billing/"><code>gald3r billing</code></a> — Open a hosted Stripe Checkout or Customer Portal URL for your gald3r plan (world_tree is merchant of record; no cards in the CLI)</li>
+<li><a href="../cli/ref-blueprint/"><code>gald3r blueprint</code></a> — Ready-made HEARTBEAT.md job blueprints -- list the catalog or instantiate one as a real HEARTBEAT.md row (<code>gald3r scheduler</code>) without hand-authoring cron/command fields.</li>
+<li><a href="../cli/ref-board/"><code>gald3r board</code></a> — Orchestrator-owned board updates and deferred export.</li>
+<li><a href="../cli/ref-broadcast/"><code>gald3r broadcast</code></a> — Show cached Gald3r Labs vendor broadcast alerts (release notices, advisories).</li>
+<li><a href="../cli/ref-browser/"><code>gald3r browser</code></a> — Drive a real headless Chrome/Chromium browser (chromedp, or Lightpanda via --backend) -- open pages, run a scripted step session, or hand a task to the model-driven agent loop.</li>
+<li><a href="../cli/ref-bug/"><code>gald3r bug</code></a> — Log a defect the moment you find it and keep it visible until it's actually fixed.</li>
+<li><a href="../cli/ref-chat/"><code>gald3r chat</code></a> — REFERENCE EXECUTOR: gald3r's built-in REPL agent loop. For the canonical interactive terminal agent, prefer gald3r_tui (execution plane) -- see the product boundary ADR.</li>
+<li><a href="../cli/ref-claim/"><code>gald3r claim</code></a> — Claim a task safely when multiple agents might grab the same one at once -- only one of them wins.</li>
+<li><a href="../cli/ref-codename/"><code>gald3r codename</code></a> — Manage the internal codename/nickname registry (.gald3r/config/CODENAMES.md).</li>
+<li><a href="../cli/ref-commandment/"><code>gald3r commandment</code></a> — Manage .gald3r/COMMANDMENTS.md's owner-editable numbered list of guiding principles.</li>
+<li><a href="../cli/ref-companion/"><code>gald3r companion</code></a> — Link two tasks or bugs that are developed together (no direction; both list each other).</li>
+<li><a href="../cli/ref-compliance/"><code>gald3r compliance</code></a> — Dependency license compliance: scan, display, and gate on a PASS/WARN/FAIL verdict.</li>
+<li><a href="../cli/ref-compress-memory/"><code>gald3r compress-memory</code></a> — Shrink your AGENTS.md/CLAUDE.md memory files to save context space -- leaves gald3r's own managed sections untouched.</li>
+<li><a href="../cli/ref-config/"><code>gald3r config</code></a> — Show or change your gald3r configuration -- default provider/model, personal preferences, and platform install defaults.</li>
+<li><a href="../cli/ref-connect/"><code>gald3r connect</code></a> — Link a provider account with a device code, like signing into a streaming app on a TV (world_tree world_tree device-code sign-in itself -- for a third-party AI provider, use <code>gald3r providers add</code>/<code>set-key</code> instead).</li>
+<li><a href="../cli/ref-connectivity-benchmark/"><code>gald3r connectivity-benchmark</code></a> — Measure how much slower coordination gets when offline vs. online, instead of guessing. Read-only and safe to run repeatedly -- never sends real coordination traffic.</li>
+<li><a href="../cli/ref-constraint/"><code>gald3r constraint</code></a> — Declare and enforce ad-hoc, per-project rules on agent writes.</li>
+<li><a href="../cli/ref-context/"><code>gald3r context</code></a> — See exactly how much of your context window an agent is actually using, measured from its session transcript -- never a guess. Says 'unmeasured' honestly instead of fabricating a number when it can't tell.</li>
+<li><a href="../cli/ref-conversation/"><code>gald3r conversation</code></a> — Project conversation rooms kept by the gald3r host: create rooms, post notes, read messages.</li>
+<li><a href="../cli/ref-coordinator-preflight/"><code>gald3r coordinator-preflight</code></a> — Read the controller housekeeping verdict, measured context, focused DB queue, and hot-inbox state in one JSON payload. Does not mutate project state.</li>
+<li><a href="../cli/ref-crash-stats/"><code>gald3r crash-stats</code></a> — See which of your Commands, Rules, Agents, Skills, and Hooks are actually firing during real sessions -- not just installed, but used</li>
+<li><a href="../cli/ref-db/"><code>gald3r db</code></a> — Keep your local task/bug database in sync with the .gald3r/ files.</li>
+<li><a href="../cli/ref-decision/"><code>gald3r decision</code></a> — Record a binding call once and stop re-litigating it.</li>
+<li><a href="../cli/ref-dependency-graph/"><code>gald3r dependency-graph</code></a> — See what's blocking what -- a visual map of task dependencies, the critical path, and which blocked tasks are stuck waiting</li>
+<li><a href="../cli/ref-doctor/"><code>gald3r doctor</code></a> — Diagnose your gald3r install -- a real, honest health check that never fabricates a green result.</li>
+<li><a href="../cli/ref-drift/"><code>gald3r drift</code></a> — Deterministic per-territory/per-dev task-claim drift scoring (g-skl-drift).</li>
+<li><a href="../cli/ref-env/"><code>gald3r env</code></a> — Start and check the services your project needs to run (databases, local servers, test accounts) with one command instead of juggling several.</li>
+<li><a href="../cli/ref-errors/"><code>gald3r errors</code></a> — Aggregate error/failure/warning trace records across every task.</li>
+<li><a href="../cli/ref-feature/"><code>gald3r feature</code></a> — Validate the project's feature hierarchy.</li>
+<li><a href="../cli/ref-file/"><code>gald3r file</code></a> — Edit files without a shell escape layer: replace, write, apply, show.</li>
+<li><a href="../cli/ref-function-hook/"><code>gald3r function-hook</code></a> — Record authorship and consent for declarative function hooks</li>
+<li><a href="../cli/ref-gfix/"><code>gald3r gfix</code></a> — Build, redact, review, and file a gald3r field report (the gfix v1 pipeline).</li>
+<li><a href="../cli/ref-gfix-harvest/"><code>gald3r gfix-harvest</code></a> — Client-side world_tree gfix-harvest wire surface: pull this project's own classified inbound issues.</li>
+<li><a href="../cli/ref-git/"><code>gald3r git</code></a> — Git workflow helpers: a trailer-free commit (clean-commit) and CODEOWNERS generation from subsystem specs (codeowners-gen).</li>
+<li><a href="../cli/ref-go/"><code>gald3r go</code></a> — Claim the next eligible task, run one agent turn, self-verify.</li>
+<li><a href="../cli/ref-go-bug/"><code>gald3r go-bug</code></a> — Claim BUG_ID explicitly, run one agent turn, self-verify, and resolve on success.</li>
+<li><a href="../cli/ref-go-bug-review/"><code>gald3r go-bug-review</code></a> — Run one fresh-eyes review turn over BUG_ID and record the verdict (resolve on PASS, reopen on FAIL).</li>
+<li><a href="../cli/ref-go-code/"><code>gald3r go-code</code></a> — Claim TASK_ID explicitly, run one agent turn, self-verify.</li>
+<li><a href="../cli/ref-go-preflight/"><code>gald3r go-preflight</code></a> — Select and (with --apply) claim up to N runnable tasks for a swarm bucket.</li>
+<li><a href="../cli/ref-go-reconcile/"><code>gald3r go-reconcile</code></a> — Fast-forward-merge a task's worktree branch to TARGET (or --all discovered worktrees).</li>
+<li><a href="../cli/ref-go-review/"><code>gald3r go-review</code></a> — Run one review-focused agent turn over TASK_ID and record the verdict.</li>
+<li><a href="../cli/ref-go-status/"><code>gald3r go-status</code></a> — Read-only run-health check: the active ggo run marker's current state.</li>
+<li><a href="../cli/ref-go-verdicts/"><code>gald3r go-verdicts</code></a> — Apply original review reports from --verdict-file and commit accepted changes (with --apply).</li>
+<li><a href="../cli/ref-graph/"><code>gald3r graph</code></a> — Query the code graph: source + declarations + call paths + blast radius for a symbol or file.</li>
+<li><a href="../cli/ref-handoff/"><code>gald3r handoff</code></a> — Emit and consume typed session-end handoff records -- a schema'd WPAC message, not hand-written prose.</li>
+<li><a href="../cli/ref-harvest-absorb/"><code>gald3r harvest-absorb</code></a> — Route classified GitHub-issue records into .gald3r/{bugs,tasks}/inbox/ drafts -- writes only, never claims, never starts g-go.</li>
+<li><a href="../cli/ref-harvest-issues/"><code>gald3r harvest-issues</code></a> — Classify inbound GitHub issues (defect / enhancement / hostile / non-work) -- dry-run only.</li>
+<li><a href="../cli/ref-hearth/"><code>gald3r hearth</code></a> — Run a small local background service so other tools can check your project's status without shelling out to the CLI each time.</li>
+<li><a href="../cli/ref-hook/"><code>gald3r hook</code></a> — Run a canonical framework-lifecycle hook event in-process (repo standard section 6).</li>
+<li><a href="../cli/ref-host/"><code>gald3r host</code></a> — Machine-global gald3r host: registries and periodic supervision (ADR-R11).</li>
+<li><a href="../cli/ref-housekeep/"><code>gald3r housekeep</code></a> — Auto-commit safe, routine .gald3r/ coordination changes so an autonomous run doesn't stall waiting on a human for housekeeping.</li>
+<li><a href="../cli/ref-idea/"><code>gald3r idea</code></a> — Capture, list, review, and promote ideas (IDEA_BOARD.md).</li>
+<li><a href="../cli/ref-identity/"><code>gald3r identity</code></a> — Maintenance sweeps for .gald3r/.identity.</li>
+<li><a href="../cli/ref-inbox/"><code>gald3r inbox</code></a> — Turn quick task/bug drafts left in the inbox into fully tracked tasks and bugs.</li>
+<li><a href="../cli/ref-init-providers/"><code>gald3r init-providers</code></a> — Get set up to use local LLMs (Ollama, LM Studio, vLLM, llama.cpp) -- auto-detects what's installed and writes the config for you.</li>
+<li><a href="../cli/ref-install/"><code>gald3r install</code></a> — Get the latest signed gald3r or Throne desktop app.</li>
+<li><a href="../cli/ref-integration-associate-repository/"><code>gald3r integration-associate-repository</code></a> — Repair one legacy queue repository association using its original source admission; does not land or accept work.</li>
+<li><a href="../cli/ref-integration-drain/"><code>gald3r integration-drain</code></a> — Land one accepted implementation into its recorded completion target.</li>
+<li><a href="../cli/ref-integration-recover/"><code>gald3r integration-recover</code></a> — Record a stranded integration only when its reviewed commit is already proven landed.</li>
+<li><a href="../cli/ref-integration-retire-duplicate/"><code>gald3r integration-retire-duplicate</code></a> — Retire one exact duplicate queued row under a current lease, preserving its surviving row and all item evidence.</li>
+<li><a href="../cli/ref-languages/"><code>gald3r languages</code></a> — Manage editor language definitions and language packs.</li>
+<li><a href="../cli/ref-layout/"><code>gald3r layout</code></a> — Inspect and migrate the .gald3r/ SDLC artifact layout (legacy vs v2).</li>
+<li><a href="../cli/ref-learn/"><code>gald3r learn</code></a> — Have gald3r learn from your sessions -- extracts durable facts from recent chats so it remembers them next time, instead of relearning the same thing every session.</li>
+<li><a href="../cli/ref-lint/"><code>gald3r lint</code></a> — Catch problems the moment they happen: syntax errors right after a file is written, missing component tags, or a shell command that looks dangerous before it runs.</li>
+<li><a href="../cli/ref-local-model/"><code>gald3r local-model</code></a> — Find out which local LLM your hardware can actually run well, and get the exact command to serve it.</li>
+<li><a href="../cli/ref-login/"><code>gald3r login</code></a> — Sign in to your gald3r account -- opens a device-code flow by default (visit a URL, enter a short code, no JWT to hand-type); pass --token for CI/power-user use, or --email for an email/password sign-in that also handles a TOTP/backup-code second factor.</li>
+<li><a href="../cli/ref-logout/"><code>gald3r logout</code></a> — Sign out: revokes your session server-side when world_tree exposes that route, then always clears your locally stored session regardless of the revoke outcome.</li>
+<li><a href="../cli/ref-logs/"><code>gald3r logs</code></a> — Ingest and inspect project logs and editor transcripts.</li>
+<li><a href="../cli/ref-mcp/"><code>gald3r mcp</code></a> — Expose gald3r's prompt/judgment library AND chat-native memory recall to any MCP-compatible client over stdio.</li>
+<li><a href="../cli/ref-medic/"><code>gald3r medic</code></a> — Diagnose and repair problems in your project's gald3r setup -- broken links, stale indexes, drifted files -- fixing what's safe to fix automatically.</li>
+<li><a href="../cli/ref-memory/"><code>gald3r memory</code></a> — Scoped memory records (user/project/workspace/team/company/client) -- small, individually-addressable facts, not a session-summary document.</li>
+<li><a href="../cli/ref-merge-queue/"><code>gald3r merge-queue</code></a> — The repository Merge Queue: one steward per git repository lands reviewed work in batched trains.</li>
+<li><a href="../cli/ref-metrics/"><code>gald3r metrics</code></a> — Show how long work takes and how much open work there is, computed from the records gald3r already keeps</li>
+<li><a href="../cli/ref-mission/"><code>gald3r mission</code></a> — Set, show or check off a project goal with mission goal. Deterministic g-mission state-machine helpers -- until-empty gate/drain progression, checkpoint threshold, and exit-reason-to-status mapping. No file or DB I/O; does not run the mission loop itself (see 'gald3r prompt get playbook.mission'). Exceptions: <code>migrate</code> (slice 1) does read/write ACTIVE_MISSION.md/ACTIVE_GOAL.md to convert a legacy singleton file to the name:/participants: schema; <code>resume</code>/<code>status</code>/<code>stop</code>/<code>clear</code> (slice 2) and <code>join</code>/<code>leave</code> (slices 3 and 5) read/write ACTIVE_MISSION.md/the participant binding store under an explicit, required --name selector.</li>
+<li><a href="../cli/ref-momentum/"><code>gald3r momentum</code></a> — Commit-history synthesis reports feeding the planned Momentum Board.</li>
+<li><a href="../cli/ref-msg/"><code>gald3r msg</code></a> — Addressed messaging between a run's live agents -- coordinator, bucket:&lt;item&gt;, reviewer:&lt;item&gt;.</li>
+<li><a href="../cli/ref-muninn/"><code>gald3r muninn</code></a> — Read a legacy Muninn SQLite bridge index.</li>
+<li><a href="../cli/ref-now/"><code>gald3r now</code></a> — Print the current UTC and local time (the real clock; never estimate the time).</li>
+<li><a href="../cli/ref-onboard/"><code>gald3r onboard</code></a> — Get a new project fully set up in one command -- scaffold, pick a workflow, install a curated skill set, and link it to related projects. Safe to re-run, and works offline.</li>
+<li><a href="../cli/ref-org/"><code>gald3r org</code></a> — Manage the remembered default world_tree org for verbs that need one (e.g. <code>languages pack publish</code>).</li>
+<li><a href="../cli/ref-output/"><code>gald3r output</code></a> — SERIALIZE/VALIDATE/EXPORT a gald3r report envelope as JSON or TOON.</li>
+<li><a href="../cli/ref-pack/"><code>gald3r pack</code></a> — Export the .gald3r/ tree as a checksummed, credential-free archive for migration or world_tree sync bootstrap.</li>
+<li><a href="../cli/ref-parity-audit/"><code>gald3r parity-audit</code></a> — Compare the live gald3r CLI's verb tree against the gald3r-agent 0.2.0 reference verb set.</li>
+<li><a href="../cli/ref-pers/"><code>gald3r pers</code></a> — Give your agent a distinct voice and style -- switch between personality packs, or customize your own.</li>
+<li><a href="../cli/ref-platform/"><code>gald3r platform</code></a> — Keep the CRASH primitives (commands/rules/hooks/agents/skills) your IDE reads in sync across ~38 AI coding tools.</li>
+<li><a href="../cli/ref-plugin/"><code>gald3r plugin</code></a> — Add new capabilities to gald3r from the community -- install, update, and enable third-party skills without hand-editing your own project files.</li>
+<li><a href="../cli/ref-policy/"><code>gald3r policy</code></a> — Enforce your org's own rules automatically -- block or allow actions against a shared policy (Team/Org tier; a no-op on free/retail installs).</li>
+<li><a href="../cli/ref-portable/"><code>gald3r portable</code></a> — Lay out and inspect a portable (USB thumb-drive) gald3r install.</li>
+<li><a href="../cli/ref-pr/"><code>gald3r pr</code></a> — Record and read back durable pull-request metadata -- no outbound GitHub call at read time.</li>
+<li><a href="../cli/ref-prd/"><code>gald3r prd</code></a> — Keep a formal, sign-off-ready spec for a feature -- PRDs that stay frozen once released.</li>
+<li><a href="../cli/ref-pricing/"><code>gald3r pricing</code></a> — Look up what an LLM model costs per token, right from the terminal</li>
+<li><a href="../cli/ref-profile/"><code>gald3r profile</code></a> — See or change your personal display preferences for this gald3r install (voice/tone and similar settings).</li>
+<li><a href="../cli/ref-project-agent/"><code>gald3r project-agent</code></a> — Talk to and inspect this repo's always-on project agent (serve, status, ask, instruct, expedite, chat, webhook, subscribe, schema, runtime).</li>
+<li><a href="../cli/ref-project-type/"><code>gald3r project-type</code></a> — List, switch, copy, validate, and resolve workflow profiles (project types).</li>
+<li><a href="../cli/ref-prompt/"><code>gald3r prompt</code></a> — Judgment/prompt-asset library (role briefs, rubrics, playbooks, voice).</li>
+<li><a href="../cli/ref-providers/"><code>gald3r providers</code></a> — Manage providers.yaml -- list/add/remove/set providers, edit models and role routing, validate, and store API keys in your OS's keyring.</li>
+<li><a href="../cli/ref-push-gate/"><code>gald3r push-gate</code></a> — Catch a missing CHANGELOG entry or version bump before a release push goes out, not after.</li>
+<li><a href="../cli/ref-recovery/"><code>gald3r recovery</code></a> — Register and inspect preserved recovery candidates for task/bug dispatch.</li>
+<li><a href="../cli/ref-release/"><code>gald3r release</code></a> — Push a built release out to a remote destination, and let your team know it went out.</li>
+<li><a href="../cli/ref-repo/"><code>gald3r repo</code></a> — Commands that act on this project's GitHub repository (branch protection today).</li>
+<li><a href="../cli/ref-report/"><code>gald3r report</code></a> — Tell your direct parent what you're doing/stuck on -- survives a stripped tool set.</li>
+<li><a href="../cli/ref-research-storage/"><code>gald3r research-storage</code></a> — Show where this project's research clones and research output go.</li>
+<li><a href="../cli/ref-residents/"><code>gald3r residents</code></a> — Inspect project-agent residents running on this machine, or stop one of them.</li>
+<li><a href="../cli/ref-resource-controller/"><code>gald3r resource-controller</code></a> — Broker shared compute/provider-credential access via short-lived, spend-capped leases.</li>
+<li><a href="../cli/ref-restore/"><code>gald3r restore</code></a> — Restore the board from a <code>gald3r backup</code> file; it asks before replacing the current board.</li>
+<li><a href="../cli/ref-review-repository-recover/"><code>gald3r review-repository-recover</code></a> — Append an evidenced repository binding for one historical review; never replaces its original token or verdict.</li>
+<li><a href="../cli/ref-review-repository-relocate/"><code>gald3r review-repository-relocate</code></a> — Append parent-attested relocation evidence for an existing historical review binding.</li>
+<li><a href="../cli/ref-run/"><code>gald3r run</code></a> — REFERENCE EXECUTOR: one-shot gald3r agent turn. Prefer <code>gald3r_tui run</code> for the first-party execution-plane worker (incl. -format stream-json).</li>
+<li><a href="../cli/ref-scheduler/"><code>gald3r scheduler</code></a> — Local Gald3rScheduler: fire HEARTBEAT.md without Throne open.</li>
+<li><a href="../cli/ref-schema-migrate/"><code>gald3r schema-migrate</code></a> — Migrate a project's .gald3r/ files forward to the current schema version (dry-run by default); --restore-missing also restores accidentally-deleted single-file .gald3r/ artifacts from the embedded canonical snapshot.</li>
+<li><a href="../cli/ref-search/"><code>gald3r search</code></a> — Find text anywhere in the project, including files your normal search tool silently skips because they're gitignored.</li>
+<li><a href="../cli/ref-secrets/"><code>gald3r secrets</code></a> — Inspect the .gald3rsecret sensitivity-tier policy for this repo.</li>
+<li><a href="../cli/ref-selftest/"><code>gald3r selftest</code></a> — Run the gald3r install self-diagnostic ("gald3r is N% functional")</li>
+<li><a href="../cli/ref-sesh-goal/"><code>gald3r sesh-goal</code></a> — Session-scoped goal register (Sunstone) -- record, remove, and list the headings YOU set for THIS session. Never touches TASKS.md, never creates a task; lives in .gald3r/logs/, not project state.</li>
+<li><a href="../cli/ref-sessions/"><code>gald3r sessions</code></a> — List the local gald3r chat sessions for this directory</li>
+<li><a href="../cli/ref-setup/"><code>gald3r setup</code></a> — Turn this folder into a gald3r project -- tasks, bugs, plans, and agent coordination, ready to use in one command. Safe to re-run if anything's missing or damaged.</li>
+<li><a href="../cli/ref-ship/"><code>gald3r ship</code></a> — Ship a release: bump BUMP_TYPE, promote CHANGELOG, tag, update the badge</li>
+<li><a href="../cli/ref-shutdown/"><code>gald3r shutdown</code></a> — Safely stop persistent gald3r MCP, Valkyrie, and autopilot processes.</li>
+<li><a href="../cli/ref-skill/"><code>gald3r skill</code></a> — Record and compile demonstrated workflows into real gald3r skills.</li>
+<li><a href="../cli/ref-skill-index/"><code>gald3r skill-index</code></a> — Regenerate SKILL_INDEX.md from canonical g-skl-*/SKILL.md frontmatter.</li>
+<li><a href="../cli/ref-skill-pack/"><code>gald3r skill-pack</code></a> — Add optional bundles of skills to your agent -- browse, install, remove, or customize a skill pack.</li>
+<li><a href="../cli/ref-skills-lock/"><code>gald3r skills-lock</code></a> — Verify your installed skills haven't been tampered with, using a signed checksum lockfile.</li>
+<li><a href="../cli/ref-status/"><code>gald3r status</code></a> — See where your project actually stands at a glance.</li>
+<li><a href="../cli/ref-subsystem/"><code>gald3r subsystem</code></a> — Validate and regenerate the project's subsystem hierarchy.</li>
+<li><a href="../cli/ref-swarm/"><code>gald3r swarm</code></a> — Split a big batch of work across several agents running in parallel.</li>
+<li><a href="../cli/ref-sync-status/"><code>gald3r sync-status</code></a> — Show local versus world_tree task/bug counts per board (read-only).</li>
+<li><a href="../cli/ref-task/"><code>gald3r task</code></a> — Create, track, and verify individual units of work -- the core project ledger.</li>
+<li><a href="../cli/ref-task-sync-check/"><code>gald3r task-sync-check</code></a> — Detect (and optionally repair) drift between TASKS.md and tasks/</li>
+<li><a href="../cli/ref-tel/"><code>gald3r tel</code></a> — Control TEL (terminal-output gag/highlight/trigger/subs rules): list/test/edit rule files, toggle rule classes, inspect the variable store, debug macro chords, or wrap a child CLI under a PTY.</li>
+<li><a href="../cli/ref-telemetry/"><code>gald3r telemetry</code></a> — Opt in/out of anonymous local fault-count telemetry and inspect its current state.</li>
+<li><a href="../cli/ref-template/"><code>gald3r template</code></a> — Get ready-made CI/release config files (GitHub Actions, release-please, ...) written into your project instead of writing them by hand.</li>
+<li><a href="../cli/ref-throne/"><code>gald3r throne</code></a> — Launch the installed Throne desktop app</li>
+<li><a href="../cli/ref-todo/"><code>gald3r todo</code></a> — Commit to, list, show, promote, and sync TO-DOs (TO-DO_LIST.md).</li>
+<li><a href="../cli/ref-trace/"><code>gald3r trace</code></a> — Aggregate error/failure trace records (<code>trace errors</code>). Function-call tracing (<code>trace calls</code>) has no Go port -- see this file's source doc comment.</li>
+<li><a href="../cli/ref-triage/"><code>gald3r triage</code></a> — Evidence-based backlog triage: find, and optionally close, already_done/duplicate/obsolete records.</li>
+<li><a href="../cli/ref-ui-test/"><code>gald3r ui-test</code></a> — Drive real mouse/keyboard/screenshot steps against a native desktop app to verify a UI change actually works, not just that the code compiles.</li>
+<li><a href="../cli/ref-unpack/"><code>gald3r unpack</code></a> — Verify and import a <code>gald3r pack</code> artifact (dry-run by default; --apply writes).</li>
+<li><a href="../cli/ref-upgrade/"><code>gald3r upgrade</code></a> — Bring this project and this machine up to this gald3r: one plan, one question, then every step in order.</li>
+<li><a href="../cli/ref-upgrade-project/"><code>gald3r upgrade-project</code></a> — Run the full upgrade ladder (overlay refresh, layout scaffold, backup, schema-migrate, constraints split migration, validate --fix, db backfill, doctor) with a baseline-vs-final regression report.</li>
+<li><a href="../cli/ref-user-profile/"><code>gald3r user-profile</code></a> — Manage your global + per-project gald3r identity/preferences profile.</li>
+<li><a href="../cli/ref-validate/"><code>gald3r validate</code></a> — Validate .gald3r/tasks|bugs file frontmatter and WPAC inbox message files (schema, status vocabulary, folder placement); --fix normalizes what is safely fixable.</li>
+<li><a href="../cli/ref-valk/"><code>gald3r valk</code></a> — Let your projects and agents talk to each other -- and to you -- while they work.</li>
+<li><a href="../cli/ref-vault/"><code>gald3r vault</code></a> — Build a searchable knowledge base from the docs, repos, and web pages you feed it -- plain markdown files you own, not locked away in a database.</li>
+<li><a href="../cli/ref-verify/"><code>gald3r verify</code></a> — Check whether a task actually meets its acceptance criteria before you call it done.</li>
+<li><a href="../cli/ref-version-check/"><code>gald3r version-check</code></a> — Find out if a newer gald3r than this running program is available from the World Tree you are signed in to; a machine that is not signed in to a World Tree contacts nobody.</li>
+<li><a href="../cli/ref-vision/"><code>gald3r vision</code></a> — Ask a multimodal model to judge an image against a natural-language question.</li>
+<li><a href="../cli/ref-voice/"><code>gald3r voice</code></a> — gald3r's local voice cascade () -- push-to-talk ASR/TTS fronting the existing chat/run loop. Recognized and spoken text are ALWAYS rendered on screen; there is no audio-only path.</li>
+<li><a href="../cli/ref-web-sync/"><code>gald3r web-sync</code></a> — Keep gald3r_web's version/changelog content in sync with this repo's own published releases</li>
+<li><a href="../cli/ref-wiki/"><code>gald3r wiki</code></a> — Compile session captures into a queryable wiki -- an immutable daily log, derived concept/connection/Q&amp;A articles, and a catalog SessionStart can inject under a character budget.</li>
+<li><a href="../cli/ref-wishlist/"><code>gald3r wishlist</code></a> — Turn a free-form wishlist or notes doc into real, tracked tasks -- read-only against your source doc, nothing to reformat by hand first.</li>
+<li><a href="../cli/ref-workspace/"><code>gald3r workspace</code></a> — Coordinate work across multiple related projects -- read incoming requests from linked repos, check what's safe to touch, and keep member repos in the expected shape.</li>
+<li><a href="../cli/ref-worktree/"><code>gald3r worktree</code></a> — Give each agent its own isolated git checkout to work in, so parallel agents never step on each other's uncommitted changes.</li>
+<li><a href="../cli/ref-wpac/"><code>gald3r wpac</code></a> — Cross-project WPAC mark and send verbs; use send --file-only for local durable delivery.</li>
+<li><a href="../cli/ref-xreview/"><code>gald3r xreview</code></a> — Cross-vendor (A7) review: &gt;=2-vendor roster preflight, gates-first, diff-only different-vendor review, never-merge.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["navigation.tabs", "navigation.top", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+    
+  </body>
+</html>

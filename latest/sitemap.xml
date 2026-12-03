@@ -1,467 +1,1127 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/agent-record-edits/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/agent-record-edits/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/agents/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/agents/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/autopilot-recovery/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/autopilot-recovery/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/autopilot/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/autopilot/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/board-recovery/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/board-recovery/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/commands/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/command-reference/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/concepts/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/commands/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/contributor_local_components/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/concepts/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/coordination/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/contributor_local_components/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/crash/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/coordination/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/first-project/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/crash/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/function-hooks/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/first-project/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/gald3r_ide/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/function-hooks/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/install/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/gald3r_ide/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/local-ai/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/install/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/logging/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/local-ai/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/longship/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/logging/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/marketplace/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/longship/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/mcp-tools/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/marketplace/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/memory/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/mcp-tools/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platform-usage/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/memory/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/plugins/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/platform-usage/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/providers/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/plugins/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/python_project_uv_guidance/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/providers/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/quickstart/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/python_project_uv_guidance/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/search/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/quickstart/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/skills/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/search/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/task-bug-workflow/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/skills/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/throne-email-oauth/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/task-bug-workflow/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/throne/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/throne-email-oauth/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/troubleshooting/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/throne/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/verbs/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/troubleshooting/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/worktree-lanes/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/upgrade-from-v5/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/verbs/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/aider/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/workflows/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/amp/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/worktree-lanes/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/antigravity/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/changes/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/astrbot/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-acp/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/augment/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-adr/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/claude/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-agent/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/cline/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-auth/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/codebuddy/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-autoclaim/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/codex/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-autopilot/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/continue/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-backup/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/copilot/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-billing/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/cursor/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-blueprint/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/deepcode/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-board/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/goose/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-broadcast/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/hermes/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-browser/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/junie/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-bug/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/kilo-code/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-chat/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/kimi/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-claim/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/kiro-cli/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-codename/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/kiro/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-commandment/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/mimo-code/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-companion/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/mistral/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-compliance/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/openclaw/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-compress-memory/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/opencode/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-config/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/openhands/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-connect/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/pi/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-connectivity-benchmark/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/qoder/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-constraint/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/qwen/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-context/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/replit/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-conversation/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/roo/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-coordinator-preflight/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/subq/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-crash-stats/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/trae/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-db/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/void/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-decision/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/warp/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-dependency-graph/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/windsurf/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-doctor/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/zcode/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-drift/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/platforms/zed/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-env/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/crash/agents/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-errors/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/crash/commands/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-feature/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/crash/hooks/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-file/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/crash/rules/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-function-hook/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/crash/skills/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-gfix-harvest/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-gfix/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/aider/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-git/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/amp/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-go-bug-review/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/antigravity/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-go-bug/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/astrbot/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-go-code/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/augment/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-go-preflight/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/claude/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-go-reconcile/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/cline/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-go-review/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/codebuddy/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-go-status/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/codex/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-go-verdicts/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/continue/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-go/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/copilot/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-graph/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/cursor/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-handoff/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/deepcode/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-harvest-absorb/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/gald3r/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-harvest-issues/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/goose/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-hearth/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/hermes/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-hook/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/junie/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-host/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/kilo-code/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-housekeep/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/kimi/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-idea/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/kiro-cli/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-identity/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/kiro/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-inbox/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/mimo/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-init-providers/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/mistral/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-install/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/openclaw/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-integration-associate-repository/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/opencode/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-integration-drain/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/openhands/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-integration-recover/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/pi/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-integration-retire-duplicate/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/qoder/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-languages/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/qwen/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-layout/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/replit/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-learn/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/roo/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-lint/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/subq/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-local-model/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/trae/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-login/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/void/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-logout/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/warp/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-logs/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/windsurf/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-mcp/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/zcode/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-medic/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gald3r-labs.github.io/gald3r_core/latest/reference/platforms/zed/</loc>
-         <lastmod>2026-11-30</lastmod>
+         <loc>https://docs.gald3r.ai/6/cli/ref-memory/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-merge-queue/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-metrics/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-mission/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-momentum/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-msg/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-muninn/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-now/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-onboard/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-org/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-output/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-pack/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-parity-audit/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-pers/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-platform/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-plugin/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-policy/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-portable/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-pr/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-prd/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-pricing/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-profile/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-project-agent/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-project-type/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-prompt/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-providers/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-push-gate/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-recovery/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-release/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-repo/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-report/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-research-storage/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-residents/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-resource-controller/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-restore/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-review-repository-recover/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-review-repository-relocate/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-run/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-scheduler/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-schema-migrate/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-search/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-secrets/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-selftest/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-sesh-goal/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-sessions/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-setup/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-ship/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-shutdown/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-skill-index/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-skill-pack/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-skill/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-skills-lock/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-status/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-subsystem/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-swarm/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-sync-status/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-task-sync-check/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-task/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-tel/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-telemetry/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-template/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-throne/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-todo/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-trace/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-triage/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-ui-test/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-unpack/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-upgrade-project/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-upgrade/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-user-profile/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-validate/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-valk/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-vault/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-verify/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-version-check/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-vision/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-voice/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-web-sync/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-wiki/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-wishlist/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-workspace/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-worktree/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-wpac/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/cli/ref-xreview/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/aider/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/amp/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/antigravity/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/astrbot/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/augment/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/claude/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/cline/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/codebuddy/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/codex/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/continue/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/copilot/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/cursor/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/deepcode/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/goose/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/hermes/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/junie/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/kilo-code/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/kimi/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/kiro-cli/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/kiro/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/mimo-code/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/mistral/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/openclaw/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/opencode/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/openhands/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/pi/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/qoder/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/qwen/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/replit/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/roo/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/subq/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/trae/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/void/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/warp/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/windsurf/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/zcode/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/platforms/zed/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/crash/agents/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/crash/commands/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/crash/hooks/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/crash/rules/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/crash/skills/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/aider/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/amp/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/antigravity/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/astrbot/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/augment/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/claude/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/cline/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/codebuddy/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/codex/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/continue/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/copilot/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/cursor/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/deepcode/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/gald3r/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/goose/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/hermes/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/junie/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/kilo-code/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/kimi/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/kiro-cli/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/kiro/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/mimo/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/mistral/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/openclaw/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/opencode/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/openhands/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/pi/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/qoder/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/qwen/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/replit/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/roo/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/subq/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/trae/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/void/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/warp/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/windsurf/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/zcode/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.gald3r.ai/6/reference/platforms/zed/</loc>
+         <lastmod>2026-12-03</lastmod>
     </url>
 </urlset>
