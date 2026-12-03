@@ -1,0 +1,2078 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="End-user documentation for the gald3r CLI -- install, core concepts, task/ bug workflow, autopilot, multi-project coordination, memory, plugins, and the full command reference.">
+      
+      
+      
+        <link rel="canonical" href="https://docs.gald3r.ai/6/cli/ref-task/">
+      
+      
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.19">
+    
+    
+      
+        <title>gald3r task - gald3r_core Product Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#gald3r-task" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gald3r_core Product Docs" class="md-header__button md-logo" aria-label="gald3r_core Product Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gald3r_core Product Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              gald3r task
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Gald3r-Labs/gald3r" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Gald3r-Labs/gald3r
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Install
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../upgrade-from-v5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Upgrade from version 5
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Project workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../quickstart/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Quickstart
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../first-project/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  First Project Walkthrough
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../concepts/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Concepts
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../commands/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Commands
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../skills/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Skills
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../agents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Agents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../verbs/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Verbs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../crash/" class="md-tabs__link">
+          
+  
+  
+  CRASH Explained
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../task-bug-workflow/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Task & Bug Workflow
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../autopilot/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Autopilot
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../worktree-lanes/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Worktree Lanes
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../platform-usage/" class="md-tabs__link">
+          
+  
+  
+  Platforms
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../coordination/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Multi-Project Coordination
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../memory/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Memory & Vault
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../providers/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Models & Providers
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../local-ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Local AI (Ollama, LM Studio)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../plugins/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Plugins & Skill Packs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../longship/" class="md-tabs__link">
+          
+  
+  
+  Other gald3r Apps
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../troubleshooting/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gald3r_core Product Docs" class="md-nav__button md-logo" aria-label="gald3r_core Product Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gald3r_core Product Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Gald3r-Labs/gald3r" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Gald3r-Labs/gald3r
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Install
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../upgrade-from-v5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Upgrade from version 5
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Project workflows
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Quickstart
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../first-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    First Project Walkthrough
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Commands
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Skills
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Agents
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../verbs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Verbs
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    CRASH Explained
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            CRASH Explained
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../crash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/crash/rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Rules
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/crash/hooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Hooks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../task-bug-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Task & Bug Workflow
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../autopilot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Autopilot
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../worktree-lanes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Worktree Lanes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_16" >
+        
+          
+          <label class="md-nav__link" for="__nav_16" id="__nav_16_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Platforms
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_16">
+            <span class="md-nav__icon md-icon"></span>
+            Platforms
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../platform-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Using gald3r With Your Platform
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Platform Setup by Tool
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Platform Support Matrix
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coordination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Multi-Project Coordination
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Memory & Vault
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Models & Providers
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../local-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Local AI (Ollama, LM Studio)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Plugins & Skill Packs
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Other gald3r Apps
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
+            <span class="md-nav__icon md-icon"></span>
+            Other gald3r Apps
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../longship/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Longship (Terminal UI)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../throne/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Throne (Desktop App)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-ac-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task ac-check
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-ac-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task ac-status
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task add
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task archive
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-assessment" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task assessment
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-assessment-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task assessment check
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-assessment-enable" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task assessment enable
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-assessment-save" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task assessment save
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-assessment-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task assessment status
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task claim
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-clear-owner-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task clear-owner-gate
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-consolidate" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task consolidate
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-consolidate-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task consolidate apply
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-consolidate-propose" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task consolidate propose
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task delete
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-expand" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task expand
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-holdout" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task holdout
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-holdout-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task holdout add
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-holdout-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task holdout list
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-holdout-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task holdout result
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task list
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task next
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-owner-retry" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task owner-retry
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-ready" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task ready
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task release
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-review-admit" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task review-admit
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-review-depth" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task review-depth
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-review-expectation" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task review-expectation
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-review-reject" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task review-reject
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task show
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task stage
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-stale-claims" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task stale-claims
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-subsystems" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task subsystems
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task update
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task verify
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-task-verify-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task verify-commands
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="gald3r-task">gald3r task<a class="headerlink" href="#gald3r-task" title="Permanent link">&para;</a></h1>
+<p><a href="../../verbs/">All CLI commands</a></p>
+<p>Create, track, and verify individual units of work -- the core project ledger.</p>
+<pre><code class="language-text">gald3r task [flags]
+</code></pre>
+<p>Command flags include <code>--root</code>.</p>
+<h2 id="gald3r-task-ac-check">gald3r task ac-check<a class="headerlink" href="#gald3r-task-ac-check" title="Permanent link">&para;</a></h2>
+<p>Tick an acceptance-criterion checkbox for TASK_ID (per-criterion attestation)</p>
+<pre><code class="language-text">gald3r task ac-check TASK_ID [INDEX] [flags]
+</code></pre>
+<p>Command flags include <code>--all</code>.</p>
+<h2 id="gald3r-task-ac-status">gald3r task ac-status<a class="headerlink" href="#gald3r-task-ac-status" title="Permanent link">&para;</a></h2>
+<p>Show TASK_ID's acceptance-criteria checked/unchecked status</p>
+<pre><code class="language-text">gald3r task ac-status TASK_ID [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-task-add">gald3r task add<a class="headerlink" href="#gald3r-task-add" title="Permanent link">&para;</a></h2>
+<p>Create a new task</p>
+<pre><code class="language-text">gald3r task add TITLE [flags]
+</code></pre>
+<p>Command flags include <code>--ac</code>, <code>--acceptance-criteria-file</code>, <code>--allow-similar</code>, <code>--depends</code>, <code>--description</code>, <code>--description-file</code>, <code>--epic</code>, <code>--external-ref</code>, <code>--impacted</code>, <code>--json</code>, <code>--milestone</code>, <code>--objective</code>, <code>--origin</code>, <code>--priority</code>, <code>--priority-score</code>, <code>--requestor-verbatim</code>, <code>--sdlc-mode</code>, <code>--stage</code>, <code>--subsystem</code>, <code>--target-repo</code>, <code>--type</code>, <code>--why</code>, <code>--workspace-repo</code>.</p>
+<h2 id="gald3r-task-archive">gald3r task archive<a class="headerlink" href="#gald3r-task-archive" title="Permanent link">&para;</a></h2>
+<p>Move finished tasks out of the active list into .gald3r/archive/tasks/</p>
+<pre><code class="language-text">gald3r task archive [flags]
+</code></pre>
+<p>Command flags include <code>--apply</code>, <code>--include-recent</code>, <code>--json</code>, <code>--recent-window-days</code>.</p>
+<h2 id="gald3r-task-assessment">gald3r task assessment<a class="headerlink" href="#gald3r-task-assessment" title="Permanent link">&para;</a></h2>
+<p>Evidence-backed relevance admission for a task.</p>
+<pre><code class="language-text">gald3r task assessment [flags]
+</code></pre>
+<h2 id="gald3r-task-assessment-check">gald3r task assessment check<a class="headerlink" href="#gald3r-task-assessment-check" title="Permanent link">&para;</a></h2>
+<p>Check whether TASK_ID is currently admitted for implementation.</p>
+<pre><code class="language-text">gald3r task assessment check TASK_ID [flags]
+</code></pre>
+<h2 id="gald3r-task-assessment-enable">gald3r task assessment enable<a class="headerlink" href="#gald3r-task-assessment-enable" title="Permanent link">&para;</a></h2>
+<p>Explicitly enable relevance admission for this project.</p>
+<pre><code class="language-text">gald3r task assessment enable [flags]
+</code></pre>
+<h2 id="gald3r-task-assessment-save">gald3r task assessment save<a class="headerlink" href="#gald3r-task-assessment-save" title="Permanent link">&para;</a></h2>
+<p>Persist an evidence-backed relevance assessment.</p>
+<pre><code class="language-text">gald3r task assessment save TASK_ID [flags]
+</code></pre>
+<p>Command flags include <code>--code</code>, <code>--governance</code>, <code>--rationale</code>, <code>--task</code>, <code>--verdict</code>.</p>
+<h2 id="gald3r-task-assessment-status">gald3r task assessment status<a class="headerlink" href="#gald3r-task-assessment-status" title="Permanent link">&para;</a></h2>
+<p>Show whether relevance admission is enabled.</p>
+<pre><code class="language-text">gald3r task assessment status [flags]
+</code></pre>
+<h2 id="gald3r-task-claim">gald3r task claim<a class="headerlink" href="#gald3r-task-claim" title="Permanent link">&para;</a></h2>
+<p>Claim a task: move it to Code Claim for this agent (DB-first)</p>
+<pre><code class="language-text">gald3r task claim TASK_ID [flags]
+</code></pre>
+<p>Command flags include <code>--ac</code>, <code>--ac-replace</code>, <code>--acceptance-criteria-file</code>, <code>--agent-id</code>, <code>--blocked-by</code>, <code>--blocked-by-clear</code>, <code>--clear-subsystems</code>, <code>--depends</code>, <code>--depends-remove</code>, <code>--description</code>, <code>--description-file</code>, <code>--epic</code>, <code>--expected-attempt-id</code>, <code>--expected-attempt-seq</code>, <code>--expected-item-uuid</code>, <code>--expected-project-id</code>, <code>--external-ref</code>, <code>--force-complete-without-acs</code>, <code>--json</code>, <code>--milestone</code>, <code>--note</code>, <code>--note-file</code>, <code>--priority</code>, <code>--priority-score</code>, <code>--reason</code>, <code>--reason-code</code>, <code>--reason-file</code>, <code>--rework-failure</code>, <code>--rework-of-attempt</code>, <code>--rework-reason</code>, <code>--rework-seq</code>, <code>--status</code>, <code>--subsystem</code>, <code>--summary</code>, <code>--summary-file</code>, <code>--title</code>, <code>--type</code>, <code>--unlock-requirements</code>, <code>--workspace-repo</code>, <code>--workspace-repos-clear</code>.</p>
+<h2 id="gald3r-task-clear-owner-gate">gald3r task clear-owner-gate<a class="headerlink" href="#gald3r-task-clear-owner-gate" title="Permanent link">&para;</a></h2>
+<p>Clear an explicitly decision-mapped owner blocker</p>
+<pre><code class="language-text">gald3r task clear-owner-gate ID [flags]
+</code></pre>
+<p>Command flags include <code>--criterion</code>, <code>--decision</code>.</p>
+<h2 id="gald3r-task-consolidate">gald3r task consolidate<a class="headerlink" href="#gald3r-task-consolidate" title="Permanent link">&para;</a></h2>
+<p>Propose or apply a traceable consolidation; never counts as delivered or fixed.</p>
+<pre><code class="language-text">gald3r task consolidate [flags]
+</code></pre>
+<h2 id="gald3r-task-consolidate-apply">gald3r task consolidate apply<a class="headerlink" href="#gald3r-task-consolidate-apply" title="Permanent link">&para;</a></h2>
+<p>Apply an explicitly approved, unchanged proposal.</p>
+<pre><code class="language-text">gald3r task consolidate apply [flags]
+</code></pre>
+<p>Command flags include <code>--approve</code>, <code>--proposal-file</code>.</p>
+<h2 id="gald3r-task-consolidate-propose">gald3r task consolidate propose<a class="headerlink" href="#gald3r-task-consolidate-propose" title="Permanent link">&para;</a></h2>
+<p>Print a read-only JSON proposal for review.</p>
+<pre><code class="language-text">gald3r task consolidate propose SOURCE_ID [flags]
+</code></pre>
+<p>Command flags include <code>--coverage-file</code>, <code>--into</code>, <code>--reason</code>.</p>
+<h2 id="gald3r-task-delete">gald3r task delete<a class="headerlink" href="#gald3r-task-delete" title="Permanent link">&para;</a></h2>
+<p>Permanently remove a task filed in the wrong project (routing error) -- requires --reason</p>
+<pre><code class="language-text">gald3r task delete TASK_ID [flags]
+</code></pre>
+<p>Command flags include <code>--apply</code>, <code>--json</code>, <code>--reason</code>, <code>--reason-file</code>.</p>
+<h2 id="gald3r-task-expand">gald3r task expand<a class="headerlink" href="#gald3r-task-expand" title="Permanent link">&para;</a></h2>
+<p>Decompose an EPIC task into 3-12 dispatchable child tasks</p>
+<pre><code class="language-text">gald3r task expand TASK_ID [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--plan-file</code>.</p>
+<h2 id="gald3r-task-holdout">gald3r task holdout<a class="headerlink" href="#gald3r-task-holdout" title="Permanent link">&para;</a></h2>
+<p>Reviewer-only hold-out acceptance criteria, invisible to g-go-code.</p>
+<pre><code class="language-text">gald3r task holdout [flags]
+</code></pre>
+<h2 id="gald3r-task-holdout-add">gald3r task holdout add<a class="headerlink" href="#gald3r-task-holdout-add" title="Permanent link">&para;</a></h2>
+<p>Attach a hold-out scenario to TASK_ID -- never surfaced to the implementer.</p>
+<pre><code class="language-text">gald3r task holdout add TASK_ID SCENARIO_TEXT [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-task-holdout-list">gald3r task holdout list<a class="headerlink" href="#gald3r-task-holdout-list" title="Permanent link">&para;</a></h2>
+<p>List TASK_ID's hold-out scenarios (reviewer-facing -- g-go-review's own read path).</p>
+<pre><code class="language-text">gald3r task holdout list TASK_ID [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-task-holdout-result">gald3r task holdout result<a class="headerlink" href="#gald3r-task-holdout-result" title="Permanent link">&para;</a></h2>
+<p>Record a hold-out verdict for bookkeeping (fail-class only, never the scenario text).</p>
+<pre><code class="language-text">gald3r task holdout result TASK_ID INDEX [flags]
+</code></pre>
+<p>Command flags include <code>--fail</code>, <code>--fail-class</code>, <code>--json</code>, <code>--pass</code>, <code>--review-expectation</code>, <code>--review-expectation-file</code>.</p>
+<h2 id="gald3r-task-list">gald3r task list<a class="headerlink" href="#gald3r-task-list" title="Permanent link">&para;</a></h2>
+<p>List all tasks in the backlog</p>
+<pre><code class="language-text">gald3r task list [flags]
+</code></pre>
+<p>Command flags include <code>--all</code>, <code>--closed-as</code>, <code>--external-ref</code>, <code>--hold</code>, <code>--json</code>, <code>--milestone</code>, <code>--status</code>, <code>--subsystem</code>.</p>
+<h2 id="gald3r-task-next">gald3r task next<a class="headerlink" href="#gald3r-task-next" title="Permanent link">&para;</a></h2>
+<p>Show the next ready task (DB-backed -- run <code>db backfill</code> first)</p>
+<pre><code class="language-text">gald3r task next [flags]
+</code></pre>
+<p>Command flags include <code>--full</code>, <code>--json</code>, <code>--max-value</code>, <code>--milestone</code>, <code>--min-value</code>, <code>--no-milestone</code>, <code>--no-pull-forward</code>, <code>--subsystem</code>.</p>
+<h2 id="gald3r-task-owner-retry">gald3r task owner-retry<a class="headerlink" href="#gald3r-task-owner-retry" title="Permanent link">&para;</a></h2>
+<p>Record a verified owner retry disposition</p>
+<pre><code class="language-text">gald3r task owner-retry [flags]
+</code></pre>
+<p>Command flags include <code>--authority-epoch</code>, <code>--authority-id</code>, <code>--code-identity</code>, <code>--decision</code>, <code>--decision-sha256</code>, <code>--item-uuid</code>, <code>--lifecycle-version</code>, <code>--phase</code>, <code>--project-id</code>, <code>--revision</code>, <code>--scope</code>.</p>
+<h2 id="gald3r-task-ready">gald3r task ready<a class="headerlink" href="#gald3r-task-ready" title="Permanent link">&para;</a></h2>
+<p>List the first pending tasks whose dependencies are cleared, highest value first</p>
+<pre><code class="language-text">gald3r task ready [flags]
+</code></pre>
+<p>Command flags include <code>--full</code>, <code>--json</code>, <code>--limit</code>, <code>--max-value</code>, <code>--milestone</code>, <code>--min-value</code>, <code>--no-milestone</code>, <code>--no-pull-forward</code>, <code>--subsystem</code>.</p>
+<h2 id="gald3r-task-release">gald3r task release<a class="headerlink" href="#gald3r-task-release" title="Permanent link">&para;</a></h2>
+<p>Release one in-progress claim back to pending, preserving its claimant and reason in history.</p>
+<pre><code class="language-text">gald3r task release TASK_ID [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--reason</code>.</p>
+<h2 id="gald3r-task-review-admit">gald3r task review-admit<a class="headerlink" href="#gald3r-task-review-admit" title="Permanent link">&para;</a></h2>
+<p>Explicitly admit current independent review of legacy work with immutable implementation evidence.</p>
+<pre><code class="language-text">gald3r task review-admit ID [--inspect | --request FILE] [flags]
+</code></pre>
+<p>Command flags include <code>--actor</code>, <code>--actor-change-evidence-file</code>, <code>--apply-recorded-verdict</code>, <code>--inspect</code>, <code>--landed-ref</code>, <code>--reason-file</code>, <code>--repo</code>, <code>--request</code>, <code>--supersede</code>, <code>--unknown-original-implementer</code>.</p>
+<h2 id="gald3r-task-review-depth">gald3r task review-depth<a class="headerlink" href="#gald3r-task-review-depth" title="Permanent link">&para;</a></h2>
+<p>Compute TASK_ID's g-go-review Phase-2 ladder level (minimal/standard/thorough, scaled to blast radius). Read-only.</p>
+<pre><code class="language-text">gald3r task review-depth TASK_ID [flags]
+</code></pre>
+<p>Command flags include <code>--diff-range</code>, <code>--implementation-repository</code>, <code>--json</code>, <code>--level</code>.</p>
+<h2 id="gald3r-task-review-expectation">gald3r task review-expectation<a class="headerlink" href="#gald3r-task-review-expectation" title="Permanent link">&para;</a></h2>
+<p>Read the admitted attempt/version token before starting review (JSON).</p>
+<pre><code class="language-text">gald3r task review-expectation ID [flags]
+</code></pre>
+<h2 id="gald3r-task-review-reject">gald3r task review-reject<a class="headerlink" href="#gald3r-task-review-reject" title="Permanent link">&para;</a></h2>
+<p>Record an owner or evidence review rejection without a test verdict.</p>
+<pre><code class="language-text">gald3r task review-reject ID --request-file PATH [flags]
+</code></pre>
+<p>Command flags include <code>--operator-attested</code>, <code>--request-file</code>.</p>
+<h2 id="gald3r-task-show">gald3r task show<a class="headerlink" href="#gald3r-task-show" title="Permanent link">&para;</a></h2>
+<p>Show the full spec for TASK_ID</p>
+<pre><code class="language-text">gald3r task show TASK_ID [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-task-stage">gald3r task stage<a class="headerlink" href="#gald3r-task-stage" title="Permanent link">&para;</a></h2>
+<p>Move the task to a stage no status reaches (Spec Wait, Spec Claim, Merge Wait, Merge Claim, Released; Closed / Failed with a reason)</p>
+<pre><code class="language-text">gald3r task stage TASK_ID --to STAGE [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--note</code>, <code>--reason</code>, <code>--reason-code</code>, <code>--to</code>.</p>
+<h2 id="gald3r-task-stale-claims">gald3r task stale-claims<a class="headerlink" href="#gald3r-task-stale-claims" title="Permanent link">&para;</a></h2>
+<p>List in-progress tasks whose claim has expired, classify them, and resolve them -- SIMPLE ones batch-release, COMPLEX ones get a recommendation.</p>
+<pre><code class="language-text">gald3r task stale-claims [TASK_ID] [flags]
+</code></pre>
+<p>Command flags include <code>--extend</code>, <code>--json</code>, <code>--release</code>, <code>--release-dirty</code>.</p>
+<h2 id="gald3r-task-subsystems">gald3r task subsystems<a class="headerlink" href="#gald3r-task-subsystems" title="Permanent link">&para;</a></h2>
+<p>Print open task/bug counts grouped by subsystem (see SUBSYSTEMS.md) -- the 'breakdown by system' rollup</p>
+<pre><code class="language-text">gald3r task subsystems [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-task-update">gald3r task update<a class="headerlink" href="#gald3r-task-update" title="Permanent link">&para;</a></h2>
+<p>Update a task's status</p>
+<pre><code class="language-text">gald3r task update TASK_ID [flags]
+</code></pre>
+<p>Command flags include <code>--ac</code>, <code>--ac-replace</code>, <code>--acceptance-criteria-file</code>, <code>--agent-id</code>, <code>--blocked-by</code>, <code>--blocked-by-clear</code>, <code>--clear-subsystems</code>, <code>--depends</code>, <code>--depends-remove</code>, <code>--description</code>, <code>--description-file</code>, <code>--epic</code>, <code>--expected-attempt-id</code>, <code>--expected-attempt-seq</code>, <code>--expected-item-uuid</code>, <code>--expected-project-id</code>, <code>--external-ref</code>, <code>--force-complete-without-acs</code>, <code>--json</code>, <code>--milestone</code>, <code>--note</code>, <code>--note-file</code>, <code>--priority</code>, <code>--priority-score</code>, <code>--reason</code>, <code>--reason-code</code>, <code>--reason-file</code>, <code>--rework-failure</code>, <code>--rework-of-attempt</code>, <code>--rework-reason</code>, <code>--rework-seq</code>, <code>--status</code>, <code>--subsystem</code>, <code>--summary</code>, <code>--summary-file</code>, <code>--title</code>, <code>--type</code>, <code>--unlock-requirements</code>, <code>--workspace-repo</code>, <code>--workspace-repos-clear</code>.</p>
+<h2 id="gald3r-task-verify">gald3r task verify<a class="headerlink" href="#gald3r-task-verify" title="Permanent link">&para;</a></h2>
+<p>Record a reviewer verdict on an awaiting-verification task</p>
+<pre><code class="language-text">gald3r task verify TASK_ID [flags]
+</code></pre>
+<p>Command flags include <code>--check-criteria</code>, <code>--fail</code>, <code>--force-complete-without-acs</code>, <code>--hand-to-review</code>, <code>--json</code>, <code>--lite-recovered-objects</code>, <code>--pass</code>, <code>--reason</code>, <code>--reason-file</code>, <code>--review-expectation</code>, <code>--review-expectation-file</code>, <code>--reviewed-sha</code>, <code>--reviewer-actor</code>, <code>--summary</code>, <code>--summary-file</code>.</p>
+<h2 id="gald3r-task-verify-commands">gald3r task verify-commands<a class="headerlink" href="#gald3r-task-verify-commands" title="Permanent link">&para;</a></h2>
+<p>Set the commands <code>gald3r verify</code> runs for TASK_ID (validated, DB-first)</p>
+<pre><code class="language-text">gald3r task verify-commands TASK_ID (--set CMD [--set CMD ...] | --add CMD [--add CMD ...] | --clear) [--dry-run] [--json] [flags]
+</code></pre>
+<p>Command flags include <code>--add</code>, <code>--clear</code>, <code>--dry-run</code>, <code>--json</code>, <code>--set</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.top", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+    
+  </body>
+</html>

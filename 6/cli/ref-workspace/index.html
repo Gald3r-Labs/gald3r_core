@@ -1,0 +1,2480 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="End-user documentation for the gald3r CLI -- install, core concepts, task/ bug workflow, autopilot, multi-project coordination, memory, plugins, and the full command reference.">
+      
+      
+      
+        <link rel="canonical" href="https://docs.gald3r.ai/6/cli/ref-workspace/">
+      
+      
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.19">
+    
+    
+      
+        <title>gald3r workspace - gald3r_core Product Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#gald3r-workspace" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gald3r_core Product Docs" class="md-header__button md-logo" aria-label="gald3r_core Product Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gald3r_core Product Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              gald3r workspace
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Gald3r-Labs/gald3r" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Gald3r-Labs/gald3r
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Install
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../upgrade-from-v5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Upgrade from version 5
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Project workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../quickstart/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Quickstart
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../first-project/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  First Project Walkthrough
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../concepts/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Concepts
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../commands/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Commands
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../skills/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Skills
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../agents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Agents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../verbs/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Verbs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../crash/" class="md-tabs__link">
+          
+  
+  
+  CRASH Explained
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../task-bug-workflow/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Task & Bug Workflow
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../autopilot/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Autopilot
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../worktree-lanes/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Worktree Lanes
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../platform-usage/" class="md-tabs__link">
+          
+  
+  
+  Platforms
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../coordination/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Multi-Project Coordination
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../memory/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Memory & Vault
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../providers/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Models & Providers
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../local-ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Local AI (Ollama, LM Studio)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../plugins/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Plugins & Skill Packs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../longship/" class="md-tabs__link">
+          
+  
+  
+  Other gald3r Apps
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../troubleshooting/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gald3r_core Product Docs" class="md-nav__button md-logo" aria-label="gald3r_core Product Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gald3r_core Product Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Gald3r-Labs/gald3r" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Gald3r-Labs/gald3r
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Install
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../upgrade-from-v5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Upgrade from version 5
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Project workflows
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Quickstart
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../first-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    First Project Walkthrough
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Commands
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Skills
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Agents
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../verbs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Verbs
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    CRASH Explained
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            CRASH Explained
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../crash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/crash/rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Rules
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/crash/hooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Hooks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../task-bug-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Task & Bug Workflow
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../autopilot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Autopilot
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../worktree-lanes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Worktree Lanes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_16" >
+        
+          
+          <label class="md-nav__link" for="__nav_16" id="__nav_16_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Platforms
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_16">
+            <span class="md-nav__icon md-icon"></span>
+            Platforms
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../platform-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Using gald3r With Your Platform
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Platform Setup by Tool
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Platform Support Matrix
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coordination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Multi-Project Coordination
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Memory & Vault
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Models & Providers
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../local-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Local AI (Ollama, LM Studio)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Plugins & Skill Packs
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Other gald3r Apps
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
+            <span class="md-nav__icon md-icon"></span>
+            Other gald3r Apps
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../longship/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Longship (Terminal UI)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../throne/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Throne (Desktop App)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-board-autoloop" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace board-autoloop
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-board-autoloop-disable" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace board-autoloop disable
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-board-autoloop-enable" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace board-autoloop enable
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-board-autoloop-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace board-autoloop status
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-contracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace contracts
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-contracts-capture" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace contracts capture
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-contracts-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace contracts check
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace dashboard
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-deliverable" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace deliverable
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-deliverable-close" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace deliverable close
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-deliverable-create" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace deliverable create
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-deliverable-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace deliverable list
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-deliverable-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace deliverable status
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-depends" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace depends
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-depends-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace depends set
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-entitlement" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace entitlement
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace export
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-export-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace export-recovery
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace graph
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-inbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace inbox
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-inbox-archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace inbox archive
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-inbox-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace inbox check
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-inbox-mark" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace inbox mark
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-inbox-migrate" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace inbox migrate
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-inbox-rebuild" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace inbox rebuild
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace init
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace member
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-member-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace member add
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-member-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace member bootstrap
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-member-guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace member guard
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-member-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace member list
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-member-promote" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace member promote
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-member-remediate" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace member remediate
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-member-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace member remove
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-member-validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace member validate
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-member-verify-spawn" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace member verify-spawn
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace order
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-order-ack" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace order ack
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-order-complete" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace order complete
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-order-migrate" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace order migrate
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-order-progress" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace order progress
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-order-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace order verify
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-outbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace outbox
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-outbox-flush" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace outbox flush
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-outbox-pull" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace outbox pull
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-outbox-send" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace outbox send
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-peer" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace peer
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-peer-resolve" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace peer resolve
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-preflight" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace preflight
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace probe
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-pull" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace pull
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-residents" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace residents
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-residents-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace residents start
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-residents-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace residents status
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-residents-stop" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace residents stop
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-residents-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace residents upgrade
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-resource-sync" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace resource-sync
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-rollup" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace rollup
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-rollup-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace rollup history
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace status
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-token-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace token-status
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-topology" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace topology
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-topology-link-parent" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace topology link-parent
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-topology-write" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace topology write
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace validate
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="gald3r-workspace">gald3r workspace<a class="headerlink" href="#gald3r-workspace" title="Permanent link">&para;</a></h1>
+<p><a href="../../verbs/">All CLI commands</a></p>
+<p>Coordinate work across multiple related projects -- read incoming requests from linked repos, check what's safe to touch, and keep member repos in the expected shape.</p>
+<pre><code class="language-text">gald3r workspace [flags]
+</code></pre>
+<h2 id="gald3r-workspace-board-autoloop">gald3r workspace board-autoloop<a class="headerlink" href="#gald3r-workspace-board-autoloop" title="Permanent link">&para;</a></h2>
+<p>See, enable or disable the scheduled board-autoloop (a full autoloop swarm over each member's own board) across workspace members.</p>
+<pre><code class="language-text">gald3r workspace board-autoloop [flags]
+</code></pre>
+<h2 id="gald3r-workspace-board-autoloop-disable">gald3r workspace board-autoloop disable<a class="headerlink" href="#gald3r-workspace-board-autoloop-disable" title="Permanent link">&para;</a></h2>
+<p>Clear allow_spend on the member's board-autoloop HEARTBEAT row. Needs --member or --all-eligible; dry run until --apply.</p>
+<pre><code class="language-text">gald3r workspace board-autoloop disable [flags]
+</code></pre>
+<p>Command flags include <code>--all-eligible</code>, <code>--apply</code>, <code>--include-inactive</code>, <code>--json</code>, <code>--manifest-path</code>, <code>--member</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-board-autoloop-enable">gald3r workspace board-autoloop enable<a class="headerlink" href="#gald3r-workspace-board-autoloop-enable" title="Permanent link">&para;</a></h2>
+<p>Set allow_spend: true on the member's board-autoloop HEARTBEAT row so its scheduler may launch the loop. Member by member: needs --member or --all-eligible; dry run until --apply.</p>
+<pre><code class="language-text">gald3r workspace board-autoloop enable [flags]
+</code></pre>
+<p>Command flags include <code>--all-eligible</code>, <code>--apply</code>, <code>--include-inactive</code>, <code>--json</code>, <code>--manifest-path</code>, <code>--member</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-board-autoloop-status">gald3r workspace board-autoloop status<a class="headerlink" href="#gald3r-workspace-board-autoloop-status" title="Permanent link">&para;</a></h2>
+<p>Each active member's board-autoloop: allow_spend, cadence, last and next run, the path that started it, and its outcome.</p>
+<pre><code class="language-text">gald3r workspace board-autoloop status [flags]
+</code></pre>
+<p>Command flags include <code>--include-inactive</code>, <code>--json</code>, <code>--manifest-path</code>, <code>--member</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-contracts">gald3r workspace contracts<a class="headerlink" href="#gald3r-workspace-contracts" title="Permanent link">&para;</a></h2>
+<p>Compare a real wire/API contract (REST endpoints, MCP tool schemas) between two sides -- not just a version stamp.</p>
+<pre><code class="language-text">gald3r workspace contracts [flags]
+</code></pre>
+<h2 id="gald3r-workspace-contracts-capture">gald3r workspace contracts capture<a class="headerlink" href="#gald3r-workspace-contracts-capture" title="Permanent link">&para;</a></h2>
+<p>Merge a raw OpenAPI JSON dump and/or MCP tools/list JSON dump into one Contract snapshot file.</p>
+<pre><code class="language-text">gald3r workspace contracts capture [flags]
+</code></pre>
+<p>Command flags include <code>--mcp-tools</code>, <code>--openapi</code>, <code>--out</code>, <code>--version</code>.</p>
+<h2 id="gald3r-workspace-contracts-check">gald3r workspace contracts check<a class="headerlink" href="#gald3r-workspace-contracts-check" title="Permanent link">&para;</a></h2>
+<p>Compare this project's expected world_tree_client wire contract against a counterpart's real contract snapshot.</p>
+<pre><code class="language-text">gald3r workspace contracts check [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--member</code>, <code>--member-id</code>, <code>--self</code>.</p>
+<h2 id="gald3r-workspace-dashboard">gald3r workspace dashboard<a class="headerlink" href="#gald3r-workspace-dashboard" title="Permanent link">&para;</a></h2>
+<p>Show every workspace project's backlog, project agent, swarm and delivery performance in one read-only report (--json for Throne and Longship, --stream for live updates).</p>
+<pre><code class="language-text">gald3r workspace dashboard [flags]
+</code></pre>
+<p>Command flags include <code>--current-build</code>, <code>--interval</code>, <code>--json</code>, <code>--parallel</code>, <code>--project-root</code>, <code>--repo</code>, <code>--stream</code>, <code>--window-days</code>.</p>
+<h2 id="gald3r-workspace-deliverable">gald3r workspace deliverable<a class="headerlink" href="#gald3r-workspace-deliverable" title="Permanent link">&para;</a></h2>
+<p>Create and track a cross-repo Deliverable and its per-member Work Orders.</p>
+<pre><code class="language-text">gald3r workspace deliverable [flags]
+</code></pre>
+<h2 id="gald3r-workspace-deliverable-close">gald3r workspace deliverable close<a class="headerlink" href="#gald3r-workspace-deliverable-close" title="Permanent link">&para;</a></h2>
+<p>Human-gated: the ONLY way to advance a Deliverable past 'verified' to 'closed'. Requires --confirm and --actor.</p>
+<pre><code class="language-text">gald3r workspace deliverable close DELIVERABLE_ID [flags]
+</code></pre>
+<p>Command flags include <code>--actor</code>, <code>--confirm</code>, <code>--json</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-deliverable-create">gald3r workspace deliverable create<a class="headerlink" href="#gald3r-workspace-deliverable-create" title="Permanent link">&para;</a></h2>
+<p>Create a DB-authoritative Deliverable and dispatch one Work Order per --member.</p>
+<pre><code class="language-text">gald3r workspace deliverable create [flags]
+</code></pre>
+<p>Command flags include <code>--impacted</code>, <code>--json</code>, <code>--member</code>, <code>--milestone</code>, <code>--owner</code>, <code>--project-root</code>, <code>--title</code>.</p>
+<h2 id="gald3r-workspace-deliverable-list">gald3r workspace deliverable list<a class="headerlink" href="#gald3r-workspace-deliverable-list" title="Permanent link">&para;</a></h2>
+<p>List every Deliverable and its member/Objective count (DB-query only).</p>
+<pre><code class="language-text">gald3r workspace deliverable list [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-deliverable-status">gald3r workspace deliverable status<a class="headerlink" href="#gald3r-workspace-deliverable-status" title="Permanent link">&para;</a></h2>
+<p>Report a Deliverable's own status plus each Objective's live Work Order status (DB-query only).</p>
+<pre><code class="language-text">gald3r workspace deliverable status DELIVERABLE_ID [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-depends">gald3r workspace depends<a class="headerlink" href="#gald3r-workspace-depends" title="Permanent link">&para;</a></h2>
+<p>Manage cross-repo depends_on edges between Work Orders/Deliverables.</p>
+<pre><code class="language-text">gald3r workspace depends [flags]
+</code></pre>
+<h2 id="gald3r-workspace-depends-set">gald3r workspace depends set<a class="headerlink" href="#gald3r-workspace-depends-set" title="Permanent link">&para;</a></h2>
+<p>Set (replacing) a Work Order's depends_on targets -- refuses an unknown target or a cycle.</p>
+<pre><code class="language-text">gald3r workspace depends set OBJECTIVE_ID [flags]
+</code></pre>
+<p>Command flags include <code>--clear</code>, <code>--json</code>, <code>--on</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-entitlement">gald3r workspace entitlement<a class="headerlink" href="#gald3r-workspace-entitlement" title="Permanent link">&para;</a></h2>
+<p>Check a world_tree entitlement decision (client-side hint).</p>
+<pre><code class="language-text">gald3r workspace entitlement [flags]
+</code></pre>
+<p>Command flags include <code>--feature-id</code>, <code>--json</code>.</p>
+<h2 id="gald3r-workspace-export">gald3r workspace export<a class="headerlink" href="#gald3r-workspace-export" title="Permanent link">&para;</a></h2>
+<p>Plan or apply a manifest-authorized template export with preserved originals and provenance.</p>
+<pre><code class="language-text">gald3r workspace export [flags]
+</code></pre>
+<p>Command flags include <code>--allow-manifest-write-policy-override</code>, <code>--apply</code>, <code>--create-missing</code>, <code>--dry-run</code>, <code>--member</code>, <code>--plan</code>, <code>--project-root</code>, <code>--task-file</code>.</p>
+<h2 id="gald3r-workspace-export-recovery">gald3r workspace export-recovery<a class="headerlink" href="#gald3r-workspace-export-recovery" title="Permanent link">&para;</a></h2>
+<p>Inspect interrupted export files, original backups and journal; --resume additionally applies pending writes.</p>
+<pre><code class="language-text">gald3r workspace export-recovery [flags]
+</code></pre>
+<p>Command flags include <code>--allow-write-policy-override</code>, <code>--backup</code>, <code>--create-missing</code>, <code>--resume</code>.</p>
+<h2 id="gald3r-workspace-graph">gald3r workspace graph<a class="headerlink" href="#gald3r-workspace-graph" title="Permanent link">&para;</a></h2>
+<p>Render the cross-repo Deliverable/Work Order dependency graph.</p>
+<pre><code class="language-text">gald3r workspace graph [flags]
+</code></pre>
+<p>Command flags include <code>--format</code>, <code>--json</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-inbox">gald3r workspace inbox<a class="headerlink" href="#gald3r-workspace-inbox" title="Permanent link">&para;</a></h2>
+<p>Manage the WPAC cross-project inbox (index + message folder).</p>
+<pre><code class="language-text">gald3r workspace inbox [flags]
+</code></pre>
+<h2 id="gald3r-workspace-inbox-archive">gald3r workspace inbox archive<a class="headerlink" href="#gald3r-workspace-inbox-archive" title="Permanent link">&para;</a></h2>
+<p>Archive resolved WPAC messages older than --threshold-days; prune the active index.</p>
+<pre><code class="language-text">gald3r workspace inbox archive [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--project-root</code>, <code>--quiet</code>, <code>--threshold-days</code>.</p>
+<h2 id="gald3r-workspace-inbox-check">gald3r workspace inbox check<a class="headerlink" href="#gald3r-workspace-inbox-check" title="Permanent link">&para;</a></h2>
+<p>Report the WPAC inbox, mark INFO/SYNC items read, and gate on open CONFLICT items.</p>
+<pre><code class="language-text">gald3r workspace inbox check [flags]
+</code></pre>
+<p>Command flags include <code>--block-on-conflict</code>, <code>--conflict-exit-code</code>, <code>--json</code>, <code>--no-auto-action</code>, <code>--project-root</code>, <code>--quiet</code>.</p>
+<h2 id="gald3r-workspace-inbox-mark">gald3r workspace inbox mark<a class="headerlink" href="#gald3r-workspace-inbox-mark" title="Permanent link">&para;</a></h2>
+<p>Durably set a WPAC inbox message's status (survives the next migrate/rebuild) -- the CLI replacement for hand-editing INBOX.md.</p>
+<pre><code class="language-text">gald3r workspace inbox mark &lt;message-id&gt; [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--note</code>, <code>--project-root</code>, <code>--quiet</code>, <code>--source</code>, <code>--status</code>.</p>
+<h2 id="gald3r-workspace-inbox-migrate">gald3r workspace inbox migrate<a class="headerlink" href="#gald3r-workspace-inbox-migrate" title="Permanent link">&para;</a></h2>
+<p>Migrate a legacy flat INBOX.md into the index + messages/ layout (idempotent).</p>
+<pre><code class="language-text">gald3r workspace inbox migrate [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--project-root</code>, <code>--quiet</code>.</p>
+<h2 id="gald3r-workspace-inbox-rebuild">gald3r workspace inbox rebuild<a class="headerlink" href="#gald3r-workspace-inbox-rebuild" title="Permanent link">&para;</a></h2>
+<p>Rebuild the generated INBOX.md compatibility index from durable WPAC intake rows.</p>
+<pre><code class="language-text">gald3r workspace inbox rebuild [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--project-root</code>, <code>--quiet</code>.</p>
+<h2 id="gald3r-workspace-init">gald3r workspace init<a class="headerlink" href="#gald3r-workspace-init" title="Permanent link">&para;</a></h2>
+<p>Make this project a workspace controller (safe to run again); add members with <code>workspace member add</code>.</p>
+<pre><code class="language-text">gald3r workspace init [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--name</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-member">gald3r workspace member<a class="headerlink" href="#gald3r-workspace-member" title="Permanent link">&para;</a></h2>
+<p>Workspace-Control member-repo marker governance (guard/bootstrap/remediate/promote/validate).</p>
+<pre><code class="language-text">gald3r workspace member [flags]
+</code></pre>
+<h2 id="gald3r-workspace-member-add">gald3r workspace member add<a class="headerlink" href="#gald3r-workspace-member-add" title="Permanent link">&para;</a></h2>
+<p>Add the gald3r project at PATH as a member of the workspace this project controls (safe to run again).</p>
+<pre><code class="language-text">gald3r workspace member add PATH [flags]
+</code></pre>
+<p>Command flags include <code>--id</code>, <code>--json</code>, <code>--project-root</code>, <code>--role</code>.</p>
+<h2 id="gald3r-workspace-member-bootstrap">gald3r workspace member bootstrap<a class="headerlink" href="#gald3r-workspace-member-bootstrap" title="Permanent link">&para;</a></h2>
+<p>Bootstrap the marker-only .gald3r/ for a member repo.</p>
+<pre><code class="language-text">gald3r workspace member bootstrap [flags]
+</code></pre>
+<p>Command flags include <code>--apply</code>, <code>--controller-path</code>, <code>--force</code>, <code>--json</code>, <code>--manifest-path</code>, <code>--member-id</code>, <code>--member-path</code>.</p>
+<h2 id="gald3r-workspace-member-guard">gald3r workspace member guard<a class="headerlink" href="#gald3r-workspace-member-guard" title="Permanent link">&para;</a></h2>
+<p>Evaluate the member-repo .gald3r/ guard for TARGET_PATH (g-rl-36).</p>
+<pre><code class="language-text">gald3r workspace member guard [TARGET_PATH] [flags]
+</code></pre>
+<p>Command flags include <code>--allow-marker-init</code>, <code>--dot-gald3r-path</code>, <code>--dot-gald3r-path-file</code>, <code>--json</code>, <code>--manifest-path</code>, <code>--target-path</code>, <code>--target-path-file</code>, <code>--warn-only</code>.</p>
+<h2 id="gald3r-workspace-member-list">gald3r workspace member list<a class="headerlink" href="#gald3r-workspace-member-list" title="Permanent link">&para;</a></h2>
+<p>List the members of the workspace this project controls (--all adds removed ones).</p>
+<pre><code class="language-text">gald3r workspace member list [flags]
+</code></pre>
+<p>Command flags include <code>--all</code>, <code>--json</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-member-promote">gald3r workspace member promote<a class="headerlink" href="#gald3r-workspace-member-promote" title="Permanent link">&para;</a></h2>
+<p>Promote a controlled_member to a self-managed autonomous_child.</p>
+<pre><code class="language-text">gald3r workspace member promote [MEMBER_PATH] [flags]
+</code></pre>
+<p>Command flags include <code>--apply</code>, <code>--controller-path</code>, <code>--gald3r-version</code>, <code>--json</code>, <code>--manifest-path</code>, <code>--member-id</code>, <code>--member-path</code>.</p>
+<h2 id="gald3r-workspace-member-remediate">gald3r workspace member remediate<a class="headerlink" href="#gald3r-workspace-member-remediate" title="Permanent link">&para;</a></h2>
+<p>Remediate a member .gald3r/ to the marker-only invariant (quarantine).</p>
+<pre><code class="language-text">gald3r workspace member remediate [MEMBER_PATH] [flags]
+</code></pre>
+<p>Command flags include <code>--apply</code>, <code>--backup-to</code>, <code>--json</code>, <code>--manifest-path</code>, <code>--member-path</code>.</p>
+<h2 id="gald3r-workspace-member-remove">gald3r workspace member remove<a class="headerlink" href="#gald3r-workspace-member-remove" title="Permanent link">&para;</a></h2>
+<p>Take a member out of the workspace this project controls; its folder and board are not touched.</p>
+<pre><code class="language-text">gald3r workspace member remove ID [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-member-validate">gald3r workspace member validate<a class="headerlink" href="#gald3r-workspace-member-validate" title="Permanent link">&para;</a></h2>
+<p>Validate workspace resource schemas, member markers and licence posture.</p>
+<pre><code class="language-text">gald3r workspace member validate [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--manifest-path</code>, <code>--skip-license-check</code>, <code>--warn-only</code>.</p>
+<h2 id="gald3r-workspace-member-verify-spawn">gald3r workspace member verify-spawn<a class="headerlink" href="#gald3r-workspace-member-verify-spawn" title="Permanent link">&para;</a></h2>
+<p>Programmatically verify a spawned project's canonical .gald3r/ shape + Step 4/7/8/9 artifacts.</p>
+<pre><code class="language-text">gald3r workspace member verify-spawn [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--source</code>, <code>--target</code>.</p>
+<h2 id="gald3r-workspace-order">gald3r workspace order<a class="headerlink" href="#gald3r-workspace-order" title="Permanent link">&para;</a></h2>
+<p>Member-side inbound Work Order tracking (ack/progress/complete/verify), plus the sent_orders migrate.</p>
+<pre><code class="language-text">gald3r workspace order [flags]
+</code></pre>
+<h2 id="gald3r-workspace-order-ack">gald3r workspace order ack<a class="headerlink" href="#gald3r-workspace-order-ack" title="Permanent link">&para;</a></h2>
+<p>Mark an inbound Work Order "acknowledged" in THIS project's own received_orders mirror (member-side; never writes the controller's .gald3r/).</p>
+<pre><code class="language-text">gald3r workspace order ack ORDER_ID [flags]
+</code></pre>
+<p>Command flags include <code>--from</code>, <code>--json</code>, <code>--note</code>, <code>--project-root</code>, <code>--remote-task-id</code>.</p>
+<h2 id="gald3r-workspace-order-complete">gald3r workspace order complete<a class="headerlink" href="#gald3r-workspace-order-complete" title="Permanent link">&para;</a></h2>
+<p>Mark an inbound Work Order "completed" in THIS project's own received_orders mirror (member-side; never writes the controller's .gald3r/).</p>
+<pre><code class="language-text">gald3r workspace order complete ORDER_ID [flags]
+</code></pre>
+<p>Command flags include <code>--from</code>, <code>--json</code>, <code>--note</code>, <code>--project-root</code>, <code>--remote-task-id</code>.</p>
+<h2 id="gald3r-workspace-order-migrate">gald3r workspace order migrate<a class="headerlink" href="#gald3r-workspace-order-migrate" title="Permanent link">&para;</a></h2>
+<p>Rewrite this project's own sent_orders ledger onto the unified Work-Order schema. Dry-run unless --apply.</p>
+<pre><code class="language-text">gald3r workspace order migrate [flags]
+</code></pre>
+<p>Command flags include <code>--apply</code>, <code>--json</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-order-progress">gald3r workspace order progress<a class="headerlink" href="#gald3r-workspace-order-progress" title="Permanent link">&para;</a></h2>
+<p>Mark an inbound Work Order "in-progress" in THIS project's own received_orders mirror (member-side; never writes the controller's .gald3r/).</p>
+<pre><code class="language-text">gald3r workspace order progress ORDER_ID [flags]
+</code></pre>
+<p>Command flags include <code>--from</code>, <code>--json</code>, <code>--note</code>, <code>--project-root</code>, <code>--remote-task-id</code>.</p>
+<h2 id="gald3r-workspace-order-verify">gald3r workspace order verify<a class="headerlink" href="#gald3r-workspace-order-verify" title="Permanent link">&para;</a></h2>
+<p>Mark an inbound Work Order "verified" in THIS project's own received_orders mirror (member-side; never writes the controller's .gald3r/).</p>
+<pre><code class="language-text">gald3r workspace order verify ORDER_ID [flags]
+</code></pre>
+<p>Command flags include <code>--from</code>, <code>--json</code>, <code>--note</code>, <code>--project-root</code>, <code>--remote-task-id</code>.</p>
+<h2 id="gald3r-workspace-outbox">gald3r workspace outbox<a class="headerlink" href="#gald3r-workspace-outbox" title="Permanent link">&para;</a></h2>
+<p>Report the WPAC-v2 outbox queue/fallback/delivered counts; send/pull/flush the transport itself.</p>
+<pre><code class="language-text">gald3r workspace outbox [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-workspace-outbox-flush">gald3r workspace outbox flush<a class="headerlink" href="#gald3r-workspace-outbox-flush" title="Permanent link">&para;</a></h2>
+<p>Reconcile-on-reconnect: re-push every queued outbox entry.</p>
+<pre><code class="language-text">gald3r workspace outbox flush [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-workspace-outbox-pull">gald3r workspace outbox pull<a class="headerlink" href="#gald3r-workspace-outbox-pull" title="Permanent link">&para;</a></h2>
+<p>Pull the wpac-read online board (delegated tasks + recent coordination events).</p>
+<pre><code class="language-text">gald3r workspace outbox pull [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-workspace-outbox-send">gald3r workspace outbox send<a class="headerlink" href="#gald3r-workspace-outbox-send" title="Permanent link">&para;</a></h2>
+<p>Write-ahead then push one WPAC-v2 verb message (order|ask|event|link) to world_tree; --file-only skips world_tree entirely for local durable delivery.</p>
+<pre><code class="language-text">gald3r workspace outbox send [flags]
+</code></pre>
+<p>Command flags include <code>--file-only</code>, <code>--json</code>, <code>--payload</code>, <code>--payload-file</code>, <code>--project-root</code>, <code>--project-uuid</code>, <code>--subject</code>, <code>--to</code>, <code>--to-path</code>, <code>--verb</code>.</p>
+<h2 id="gald3r-workspace-peer">gald3r workspace peer<a class="headerlink" href="#gald3r-workspace-peer" title="Permanent link">&para;</a></h2>
+<p>WPAC peer-destination resolution (retired/unknown/known against link_topology.md + the workspace manifest).</p>
+<pre><code class="language-text">gald3r workspace peer [flags]
+</code></pre>
+<h2 id="gald3r-workspace-peer-resolve">gald3r workspace peer resolve<a class="headerlink" href="#gald3r-workspace-peer-resolve" title="Permanent link">&para;</a></h2>
+<p>Resolve a WPAC destination NAME (or a path a project name can be extracted from): known/retired/unknown.</p>
+<pre><code class="language-text">gald3r workspace peer resolve NAME [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-preflight">gald3r workspace preflight<a class="headerlink" href="#gald3r-workspace-preflight" title="Permanent link">&para;</a></h2>
+<p>g-rl-33 touch-set git preflight (exit 0 clean / 1 dirty / 2 config fault).</p>
+<pre><code class="language-text">gald3r workspace preflight [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--manifest-path</code>, <code>--no-color</code>, <code>--orchestration-root</code>, <code>--subsystem-name</code>, <code>--task-file</code>, <code>--workspace-repo-id</code>.</p>
+<h2 id="gald3r-workspace-probe">gald3r workspace probe<a class="headerlink" href="#gald3r-workspace-probe" title="Permanent link">&para;</a></h2>
+<p>Health-probe world_tree.</p>
+<pre><code class="language-text">gald3r workspace probe [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-workspace-pull">gald3r workspace pull<a class="headerlink" href="#gald3r-workspace-pull" title="Permanent link">&para;</a></h2>
+<p>Reconcile the local linking mirror against the world_tree registry (seam).</p>
+<pre><code class="language-text">gald3r workspace pull [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-residents">gald3r workspace residents<a class="headerlink" href="#gald3r-workspace-residents" title="Permanent link">&para;</a></h2>
+<p>Start, stop, or check the project-agent resident of every workspace-manifest member (machine-wide fleet view: <code>gald3r residents list</code>).</p>
+<pre><code class="language-text">gald3r workspace residents [flags]
+</code></pre>
+<h2 id="gald3r-workspace-residents-start">gald3r workspace residents start<a class="headerlink" href="#gald3r-workspace-residents-start" title="Permanent link">&para;</a></h2>
+<p>Start (or replace a wrong-binary) resident for each active member with this binary, then verify authenticated health and process image.</p>
+<pre><code class="language-text">gald3r workspace residents start [flags]
+</code></pre>
+<p>Command flags include <code>--drain</code>, <code>--drain-timeout</code>, <code>--force</code>, <code>--include-inactive</code>, <code>--json</code>, <code>--manifest-path</code>, <code>--member</code>, <code>--parallel</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-residents-status">gald3r workspace residents status<a class="headerlink" href="#gald3r-workspace-residents-status" title="Permanent link">&para;</a></h2>
+<p>Report each active member's resident health and whether it runs the selected binary.</p>
+<pre><code class="language-text">gald3r workspace residents status [flags]
+</code></pre>
+<p>Command flags include <code>--include-inactive</code>, <code>--json</code>, <code>--manifest-path</code>, <code>--member</code>, <code>--parallel</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-residents-stop">gald3r workspace residents stop<a class="headerlink" href="#gald3r-workspace-residents-stop" title="Permanent link">&para;</a></h2>
+<p>Stop each member's resident through the supported per-root stop (valk stop --root), inactive members included. Never signals unrelated processes.</p>
+<pre><code class="language-text">gald3r workspace residents stop [flags]
+</code></pre>
+<p>Command flags include <code>--drain</code>, <code>--drain-timeout</code>, <code>--force</code>, <code>--include-inactive</code>, <code>--json</code>, <code>--manifest-path</code>, <code>--member</code>, <code>--parallel</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-residents-upgrade">gald3r workspace residents upgrade<a class="headerlink" href="#gald3r-workspace-residents-upgrade" title="Permanent link">&para;</a></h2>
+<p>Move each member's resident onto this binary WITHOUT killing a lane: an idle resident is restarted, a busy one is told to stop claiming, finish its lanes and restart itself.</p>
+<pre><code class="language-text">gald3r workspace residents upgrade [flags]
+</code></pre>
+<p>Command flags include <code>--checkpoint-lanes</code>, <code>--include-inactive</code>, <code>--json</code>, <code>--manifest-path</code>, <code>--member</code>, <code>--parallel</code>, <code>--project-root</code>, <code>--withdraw</code>.</p>
+<h2 id="gald3r-workspace-resource-sync">gald3r workspace resource-sync<a class="headerlink" href="#gald3r-workspace-resource-sync" title="Permanent link">&para;</a></h2>
+<p>Preview or apply registered resource metadata to one manifest member, retaining publication consent.</p>
+<pre><code class="language-text">gald3r workspace resource-sync [flags]
+</code></pre>
+<p>Command flags include <code>--apply</code>, <code>--expected-fingerprint</code>, <code>--json</code>, <code>--manifest-path</code>, <code>--member</code>.</p>
+<h2 id="gald3r-workspace-rollup">gald3r workspace rollup<a class="headerlink" href="#gald3r-workspace-rollup" title="Permanent link">&para;</a></h2>
+<p>Read-only poll of every dispatched Work Order's member board; --apply to advance status.</p>
+<pre><code class="language-text">gald3r workspace rollup [flags]
+</code></pre>
+<p>Command flags include <code>--apply</code>, <code>--deliverable</code>, <code>--json</code>, <code>--manifest-path</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-rollup-history">gald3r workspace rollup history<a class="headerlink" href="#gald3r-workspace-rollup-history" title="Permanent link">&para;</a></h2>
+<p>List recorded rollup-snapshot rows, newest first.</p>
+<pre><code class="language-text">gald3r workspace rollup history [flags]
+</code></pre>
+<p>Command flags include <code>--deliverable</code>, <code>--json</code>, <code>--limit</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-status">gald3r workspace status<a class="headerlink" href="#gald3r-workspace-status" title="Permanent link">&para;</a></h2>
+<p>Report local linking-mirror + registration + connectivity status (seam).</p>
+<pre><code class="language-text">gald3r workspace status [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--manifest-path</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-token-status">gald3r workspace token-status<a class="headerlink" href="#gald3r-workspace-token-status" title="Permanent link">&para;</a></h2>
+<p>Report whether a world_tree session token is stored.</p>
+<pre><code class="language-text">gald3r workspace token-status [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-workspace-topology">gald3r workspace topology<a class="headerlink" href="#gald3r-workspace-topology" title="Permanent link">&para;</a></h2>
+<p>Offline WPAC-v1 local topology writer (link_topology.md + workspace_manifest.yaml + .identity).</p>
+<pre><code class="language-text">gald3r workspace topology [flags]
+</code></pre>
+<h2 id="gald3r-workspace-topology-link-parent">gald3r workspace topology link-parent<a class="headerlink" href="#gald3r-workspace-topology-link-parent" title="Permanent link">&para;</a></h2>
+<p>Rewrite each active autonomous_child member's parent: in link_topology.md into the controller id block its resident authorizes (dry-run unless --apply).</p>
+<pre><code class="language-text">gald3r workspace topology link-parent [flags]
+</code></pre>
+<p>Command flags include <code>--apply</code>, <code>--create-missing</code>, <code>--include-inactive</code>, <code>--json</code>, <code>--manifest-path</code>, <code>--member</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-topology-write">gald3r workspace topology write<a class="headerlink" href="#gald3r-workspace-topology-write" title="Permanent link">&para;</a></h2>
+<p>Atomically write link_topology.md + workspace_manifest.yaml's wpac_relationship: + .identity's wpac_role= (never contacts world_tree).</p>
+<pre><code class="language-text">gald3r workspace topology write [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--payload</code>, <code>--payload-file</code>, <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-validate">gald3r workspace validate<a class="headerlink" href="#gald3r-workspace-validate" title="Permanent link">&para;</a></h2>
+<p>Validate workspace resource schemas, member markers and licence posture.</p>
+<pre><code class="language-text">gald3r workspace validate [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--manifest-path</code>, <code>--skip-license-check</code>, <code>--warn-only</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.top", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+    
+  </body>
+</html>

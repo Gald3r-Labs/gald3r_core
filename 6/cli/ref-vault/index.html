@@ -1,0 +1,2423 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="End-user documentation for the gald3r CLI -- install, core concepts, task/ bug workflow, autopilot, multi-project coordination, memory, plugins, and the full command reference.">
+      
+      
+      
+        <link rel="canonical" href="https://docs.gald3r.ai/6/cli/ref-vault/">
+      
+      
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.19">
+    
+    
+      
+        <title>gald3r vault - gald3r_core Product Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#gald3r-vault" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="gald3r_core Product Docs" class="md-header__button md-logo" aria-label="gald3r_core Product Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gald3r_core Product Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              gald3r vault
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Gald3r-Labs/gald3r" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Gald3r-Labs/gald3r
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Install
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../upgrade-from-v5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Upgrade from version 5
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../workflows/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Project workflows
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../quickstart/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Quickstart
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../first-project/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  First Project Walkthrough
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../concepts/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Concepts
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../commands/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Commands
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../skills/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Skills
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../agents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Agents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../verbs/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Verbs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../crash/" class="md-tabs__link">
+          
+  
+  
+  CRASH Explained
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../task-bug-workflow/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Task & Bug Workflow
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../autopilot/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Autopilot
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../worktree-lanes/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Worktree Lanes
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../platform-usage/" class="md-tabs__link">
+          
+  
+  
+  Platforms
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../coordination/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Multi-Project Coordination
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../memory/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Memory & Vault
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../providers/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Models & Providers
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../local-ai/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Local AI (Ollama, LM Studio)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../plugins/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Plugins & Skill Packs
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../longship/" class="md-tabs__link">
+          
+  
+  
+  Other gald3r Apps
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../troubleshooting/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="gald3r_core Product Docs" class="md-nav__button md-logo" aria-label="gald3r_core Product Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    gald3r_core Product Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Gald3r-Labs/gald3r" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Gald3r-Labs/gald3r
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Install
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../upgrade-from-v5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Upgrade from version 5
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Project workflows
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Quickstart
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../first-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    First Project Walkthrough
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Commands
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Skills
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Agents
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../verbs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Verbs
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    CRASH Explained
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            CRASH Explained
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../crash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/crash/rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Rules
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/crash/hooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Hooks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../task-bug-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Task & Bug Workflow
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../autopilot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Autopilot
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../worktree-lanes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Worktree Lanes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_16" >
+        
+          
+          <label class="md-nav__link" for="__nav_16" id="__nav_16_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Platforms
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_16">
+            <span class="md-nav__icon md-icon"></span>
+            Platforms
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../platform-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Using gald3r With Your Platform
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Platform Setup by Tool
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Platform Support Matrix
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coordination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Multi-Project Coordination
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Memory & Vault
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Models & Providers
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../local-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Local AI (Ollama, LM Studio)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Plugins & Skill Packs
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Other gald3r Apps
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
+            <span class="md-nav__icon md-icon"></span>
+            Other gald3r Apps
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../longship/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Longship (Terminal UI)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../throne/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Throne (Desktop App)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-backlog" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault backlog
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-backlog-enable-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault backlog enable-schedule
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-backlog-seed" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault backlog seed
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-backlog-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault backlog status
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-backlog-tick" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault backlog tick
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-changetrack" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault changetrack
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-channels" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault channels
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-channels-tick" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault channels tick
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault docs
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-docs-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault docs summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-docs-tick" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault docs tick
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-docs-watch" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault docs watch
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-docs-watch-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault docs watch add
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-docs-watch-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault docs watch list
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-docs-watch-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault docs watch remove
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault export
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault import
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-ingest" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault ingest
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-ingest-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault ingest-session
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-lint" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault lint
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault list
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-location" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault location
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-moc-generate" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault moc-generate
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-reception" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault reception
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-reception-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault reception list
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-reception-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault reception summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-reception-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault reception terms
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-reception-terms-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault reception terms add
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-reception-terms-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault reception terms list
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-reception-terms-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault reception terms remove
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-reception-tick" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault reception tick
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-redaction-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault redaction-audit
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-reindex" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault reindex
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-repos" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault repos
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-repos-import-legacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault repos import-legacy
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-repos-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault repos list
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-repos-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault repos set
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-repos-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault repos summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-repos-tick" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault repos tick
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault search
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-share" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault share
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-share-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault share check
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-share-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault share set
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-share-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault share show
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault trace
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-urls" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault urls
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-urls-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault urls list
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-urls-seed" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault urls seed
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-urls-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault urls summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-urls-tick" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault urls tick
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-videos" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault videos
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-videos-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault videos schedule
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-videos-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault videos summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-videos-tick" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault videos tick
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-videos-watch" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault videos watch
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-videos-watch-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault videos watch add
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-videos-watch-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault videos watch list
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-videos-watch-pause" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault videos watch pause
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-videos-watch-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault videos watch remove
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-videos-watch-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault videos watch resume
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-vault-videos-watch-trigger" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r vault videos watch trigger
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="gald3r-vault">gald3r vault<a class="headerlink" href="#gald3r-vault" title="Permanent link">&para;</a></h1>
+<p><a href="../../verbs/">All CLI commands</a></p>
+<p>Build a searchable knowledge base from the docs, repos, and web pages you feed it -- plain markdown files you own, not locked away in a database.</p>
+<pre><code class="language-text">gald3r vault [flags]
+</code></pre>
+<h2 id="gald3r-vault-backlog">gald3r vault backlog<a class="headerlink" href="#gald3r-vault-backlog" title="Permanent link">&para;</a></h2>
+<p>First-pass knowledge-ingestion backlog. Replaces the old Github_Repos lists; clock is <code>gald3r scheduler</code>, not a second cron.</p>
+<pre><code class="language-text">gald3r vault backlog [flags]
+</code></pre>
+<h2 id="gald3r-vault-backlog-enable-schedule">gald3r vault backlog enable-schedule<a class="headerlink" href="#gald3r-vault-backlog-enable-schedule" title="Permanent link">&para;</a></h2>
+<p>Install the HEARTBEAT.md watchdog row (Gald3rScheduler).</p>
+<pre><code class="language-text">gald3r vault backlog enable-schedule [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-vault-backlog-seed">gald3r vault backlog seed<a class="headerlink" href="#gald3r-vault-backlog-seed" title="Permanent link">&para;</a></h2>
+<p>Append URLs from a list file into one backlog kind.</p>
+<pre><code class="language-text">gald3r vault backlog seed [flags]
+</code></pre>
+<p>Command flags include <code>--file</code>, <code>--from-legacy</code>, <code>--json</code>, <code>--kind</code>.</p>
+<h2 id="gald3r-vault-backlog-status">gald3r vault backlog status<a class="headerlink" href="#gald3r-vault-backlog-status" title="Permanent link">&para;</a></h2>
+<p>Show listed/ingested/pending counts and weekly burn-down.</p>
+<pre><code class="language-text">gald3r vault backlog status [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-vault-backlog-tick">gald3r vault backlog tick<a class="headerlink" href="#gald3r-vault-backlog-tick" title="Permanent link">&para;</a></h2>
+<p>Ingest the next N pending items per kind.</p>
+<pre><code class="language-text">gald3r vault backlog tick [flags]
+</code></pre>
+<p>Command flags include <code>--fetch</code>, <code>--json</code>, <code>--limit</code>, <code>--no-commit</code>.</p>
+<h2 id="gald3r-vault-changetrack">gald3r vault changetrack<a class="headerlink" href="#gald3r-vault-changetrack" title="Permanent link">&para;</a></h2>
+<p>Decide skip-unchanged vs. analyze for a repo/video/article BEFORE any analysis spend (03_change_tracked_reanalysis.md).</p>
+<pre><code class="language-text">gald3r vault changetrack TARGET [flags]
+</code></pre>
+<p>Command flags include <code>--content-hash</code>, <code>--duration-or-hash</code>, <code>--json</code>, <code>--refresh</code>, <code>--sha</code>, <code>--stale-ok</code>.</p>
+<h2 id="gald3r-vault-channels">gald3r vault channels<a class="headerlink" href="#gald3r-vault-channels" title="Permanent link">&para;</a></h2>
+<p>competitive_research's YouTube channel feed watcher (config/competitive_research/channels.yaml): manual <code>tick</code> counterpart to its scheduled cadence.</p>
+<pre><code class="language-text">gald3r vault channels [flags]
+</code></pre>
+<h2 id="gald3r-vault-channels-tick">gald3r vault channels tick<a class="headerlink" href="#gald3r-vault-channels-tick" title="Permanent link">&para;</a></h2>
+<p>Run one video-feed-watch pass immediately, on demand. Dry-run by default; pass --apply to write.</p>
+<pre><code class="language-text">gald3r vault channels tick [flags]
+</code></pre>
+<p>Command flags include <code>--apply</code>, <code>--json</code>, <code>--limit</code>, <code>--no-commit</code>.</p>
+<h2 id="gald3r-vault-docs">gald3r vault docs<a class="headerlink" href="#gald3r-vault-docs" title="Permanent link">&para;</a></h2>
+<p>Doc-drift watcher: platform docs, core technologies, and HF papers. Watermarked tick; relevant platform changes draft a classified bug.</p>
+<pre><code class="language-text">gald3r vault docs [flags]
+</code></pre>
+<h2 id="gald3r-vault-docs-summary">gald3r vault docs summary<a class="headerlink" href="#gald3r-vault-docs-summary" title="Permanent link">&para;</a></h2>
+<p>Write and print the watch-registry summary artifact (SUMMARY.md + SUMMARY.json under the vault).</p>
+<pre><code class="language-text">gald3r vault docs summary [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-vault-docs-tick">gald3r vault docs tick<a class="headerlink" href="#gald3r-vault-docs-tick" title="Permanent link">&para;</a></h2>
+<p>Recheck watched sources (oldest-first) and draft a classified bug for any deploy-relevant platform-docs change.</p>
+<pre><code class="language-text">gald3r vault docs tick [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--limit</code>, <code>--no-commit</code>.</p>
+<h2 id="gald3r-vault-docs-watch">gald3r vault docs watch<a class="headerlink" href="#gald3r-vault-docs-watch" title="Permanent link">&para;</a></h2>
+<p>Manage watched doc-drift sources.</p>
+<pre><code class="language-text">gald3r vault docs watch [flags]
+</code></pre>
+<h2 id="gald3r-vault-docs-watch-add">gald3r vault docs watch add<a class="headerlink" href="#gald3r-vault-docs-watch-add" title="Permanent link">&para;</a></h2>
+<p>Watch one source, or bulk-seed platform_docs sources from layout_map.yaml (--seed-platforms).</p>
+<pre><code class="language-text">gald3r vault docs watch add [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--kind</code>, <code>--name</code>, <code>--platform-id</code>, <code>--seed-platforms</code>, <code>--url</code>.</p>
+<h2 id="gald3r-vault-docs-watch-list">gald3r vault docs watch list<a class="headerlink" href="#gald3r-vault-docs-watch-list" title="Permanent link">&para;</a></h2>
+<p>List watched sources.</p>
+<pre><code class="language-text">gald3r vault docs watch list [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--kind</code>.</p>
+<h2 id="gald3r-vault-docs-watch-remove">gald3r vault docs watch remove<a class="headerlink" href="#gald3r-vault-docs-watch-remove" title="Permanent link">&para;</a></h2>
+<p>Stop watching one source.</p>
+<pre><code class="language-text">gald3r vault docs watch remove ID [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-vault-export">gald3r vault export<a class="headerlink" href="#gald3r-vault-export" title="Permanent link">&para;</a></h2>
+<p>Package vault notes into a portable OKF bundle (air-gap exchange).</p>
+<pre><code class="language-text">gald3r vault export [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--notes</code>, <code>--okf</code>, <code>--type</code>.</p>
+<h2 id="gald3r-vault-import">gald3r vault import<a class="headerlink" href="#gald3r-vault-import" title="Permanent link">&para;</a></h2>
+<p>Merge notes from a portable OKF bundle into this vault (air-gap exchange).</p>
+<pre><code class="language-text">gald3r vault import [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--okf</code>, <code>--on-conflict</code>.</p>
+<h2 id="gald3r-vault-ingest">gald3r vault ingest<a class="headerlink" href="#gald3r-vault-ingest" title="Permanent link">&para;</a></h2>
+<p>Write a new vault note, routed by type, then reindex.</p>
+<pre><code class="language-text">gald3r vault ingest [flags]
+</code></pre>
+<p>Command flags include <code>--article-url</code>, <code>--body</code>, <code>--commit-sha</code>, <code>--content-hash</code>, <code>--duration-or-hash</code>, <code>--identity-kind</code>, <code>--ingestion-type</code>, <code>--json</code>, <code>--no-commit</code>, <code>--repo-url</code>, <code>--source</code>, <code>--tags</code>, <code>--title</code>, <code>--type</code>, <code>--video-id</code>.</p>
+<h2 id="gald3r-vault-ingest-session">gald3r vault ingest-session<a class="headerlink" href="#gald3r-vault-ingest-session" title="Permanent link">&para;</a></h2>
+<p>Route a chat-log transcript into projects/{project}/sessions/.</p>
+<pre><code class="language-text">gald3r vault ingest-session [flags]
+</code></pre>
+<p>Command flags include <code>--chat-log</code>, <code>--json</code>.</p>
+<h2 id="gald3r-vault-lint">gald3r vault lint<a class="headerlink" href="#gald3r-vault-lint" title="Permanent link">&para;</a></h2>
+<p>Deterministic vault lint (missing frontmatter, empty tags, legacy topics:).</p>
+<pre><code class="language-text">gald3r vault lint [flags]
+</code></pre>
+<p>Command flags include <code>--fix</code>, <code>--json</code>.</p>
+<h2 id="gald3r-vault-list">gald3r vault list<a class="headerlink" href="#gald3r-vault-list" title="Permanent link">&para;</a></h2>
+<p>List vault notes, optionally filtered by type.</p>
+<pre><code class="language-text">gald3r vault list [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--type</code>.</p>
+<h2 id="gald3r-vault-location">gald3r vault location<a class="headerlink" href="#gald3r-vault-location" title="Permanent link">&para;</a></h2>
+<p>Show (or, with --path, persist) the resolved vault location.</p>
+<pre><code class="language-text">gald3r vault location [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--path</code>.</p>
+<h2 id="gald3r-vault-moc-generate">gald3r vault moc-generate<a class="headerlink" href="#gald3r-vault-moc-generate" title="Permanent link">&para;</a></h2>
+<p>Generate/update _INDEX.md MOC (Map of Content) hub notes for vault directories.</p>
+<pre><code class="language-text">gald3r vault moc-generate [flags]
+</code></pre>
+<p>Command flags include <code>--auto</code>, <code>--dry-run</code>, <code>--json</code>, <code>--min-files</code>, <code>--target-path</code>.</p>
+<h2 id="gald3r-vault-reception">gald3r vault reception<a class="headerlink" href="#gald3r-vault-reception" title="Permanent link">&para;</a></h2>
+<p>Scheduled search for public mentions of gald3r -- ours/external/duplicate classified, quote-backed sentiment only, never padded when a run finds nothing.</p>
+<pre><code class="language-text">gald3r vault reception [flags]
+</code></pre>
+<h2 id="gald3r-vault-reception-list">gald3r vault reception list<a class="headerlink" href="#gald3r-vault-reception-list" title="Permanent link">&para;</a></h2>
+<p>List every external mention recorded so far, most recent first.</p>
+<pre><code class="language-text">gald3r vault reception list [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-vault-reception-summary">gald3r vault reception summary<a class="headerlink" href="#gald3r-vault-reception-summary" title="Permanent link">&para;</a></h2>
+<p>Show tracked terms, all-time seen-mention count, and the run-history trend line.</p>
+<pre><code class="language-text">gald3r vault reception summary [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-vault-reception-terms">gald3r vault reception terms<a class="headerlink" href="#gald3r-vault-reception-terms" title="Permanent link">&para;</a></h2>
+<p>Manage the tracked query-term set ("gald3r" is tracked by default).</p>
+<pre><code class="language-text">gald3r vault reception terms [flags]
+</code></pre>
+<h2 id="gald3r-vault-reception-terms-add">gald3r vault reception terms add<a class="headerlink" href="#gald3r-vault-reception-terms-add" title="Permanent link">&para;</a></h2>
+<p>Track an additional search term.</p>
+<pre><code class="language-text">gald3r vault reception terms add &lt;term&gt; [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-vault-reception-terms-list">gald3r vault reception terms list<a class="headerlink" href="#gald3r-vault-reception-terms-list" title="Permanent link">&para;</a></h2>
+<p>List tracked search terms.</p>
+<pre><code class="language-text">gald3r vault reception terms list [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-vault-reception-terms-remove">gald3r vault reception terms remove<a class="headerlink" href="#gald3r-vault-reception-terms-remove" title="Permanent link">&para;</a></h2>
+<p>Stop tracking a search term.</p>
+<pre><code class="language-text">gald3r vault reception terms remove &lt;term&gt; [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-vault-reception-tick">gald3r vault reception tick<a class="headerlink" href="#gald3r-vault-reception-tick" title="Permanent link">&para;</a></h2>
+<p>Search every tracked term, classify hits, and write a vault note plus a trend-line entry.</p>
+<pre><code class="language-text">gald3r vault reception tick [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--no-commit</code>.</p>
+<h2 id="gald3r-vault-redaction-audit">gald3r vault redaction-audit<a class="headerlink" href="#gald3r-vault-redaction-audit" title="Permanent link">&para;</a></h2>
+<p>Read-only scan of the vault for unredacted secret-shaped values (counts, fields, note paths only).</p>
+<pre><code class="language-text">gald3r vault redaction-audit [flags]
+</code></pre>
+<p>Command flags include <code>--fail-on-findings</code>, <code>--json</code>.</p>
+<h2 id="gald3r-vault-reindex">gald3r vault reindex<a class="headerlink" href="#gald3r-vault-reindex" title="Permanent link">&para;</a></h2>
+<p>Regenerate the vault catalog (_index.yaml + index.md) from note frontmatter.</p>
+<pre><code class="language-text">gald3r vault reindex [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-vault-repos">gald3r vault repos<a class="headerlink" href="#gald3r-vault-repos" title="Permanent link">&para;</a></h2>
+<p>Repo-watch registry: classification, recheck cadence, and a watermark-based <code>tick</code>. Successor to the old Github_Repos tracker's tracking half.</p>
+<pre><code class="language-text">gald3r vault repos [flags]
+</code></pre>
+<h2 id="gald3r-vault-repos-import-legacy">gald3r vault repos import-legacy<a class="headerlink" href="#gald3r-vault-repos-import-legacy" title="Permanent link">&para;</a></h2>
+<p>Migrate repo_tracker.json from the research root's data folder into the registry. Dry-run by default.</p>
+<pre><code class="language-text">gald3r vault repos import-legacy [flags]
+</code></pre>
+<p>Command flags include <code>--apply</code>, <code>--json</code>, <code>--path</code>.</p>
+<h2 id="gald3r-vault-repos-list">gald3r vault repos list<a class="headerlink" href="#gald3r-vault-repos-list" title="Permanent link">&para;</a></h2>
+<p>List tracked repos, rivals-first then by score. Stale scores/summaries are labeled.</p>
+<pre><code class="language-text">gald3r vault repos list [flags]
+</code></pre>
+<p>Command flags include <code>--classification</code>, <code>--due</code>, <code>--json</code>.</p>
+<h2 id="gald3r-vault-repos-set">gald3r vault repos set<a class="headerlink" href="#gald3r-vault-repos-set" title="Permanent link">&para;</a></h2>
+<p>Owner control: set a repo's classification and/or revisit cadence (owner/name).</p>
+<pre><code class="language-text">gald3r vault repos set REPO [flags]
+</code></pre>
+<p>Command flags include <code>--classification</code>, <code>--json</code>, <code>--revisit-days</code>.</p>
+<h2 id="gald3r-vault-repos-summary">gald3r vault repos summary<a class="headerlink" href="#gald3r-vault-repos-summary" title="Permanent link">&para;</a></h2>
+<p>Write and print the rivals-first summary artifact (SUMMARY.md + SUMMARY.json under the vault).</p>
+<pre><code class="language-text">gald3r vault repos summary [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-vault-repos-tick">gald3r vault repos tick<a class="headerlink" href="#gald3r-vault-repos-tick" title="Permanent link">&para;</a></h2>
+<p>Recheck due repos (oldest-first) against the GitHub API and update their watermark.</p>
+<pre><code class="language-text">gald3r vault repos tick [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--limit</code>, <code>--no-commit</code>.</p>
+<h2 id="gald3r-vault-search">gald3r vault search<a class="headerlink" href="#gald3r-vault-search" title="Permanent link">&para;</a></h2>
+<p>Keyword search over note title/body/tags (case-insensitive substring, ranked by match count); merges a cited Collective Brain instant-hit for identity-shaped queries; records a retrieval trajectory inspectable via 'vault trace'.</p>
+<pre><code class="language-text">gald3r vault search QUERY [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--limit</code>, <code>--timeout</code>.</p>
+<h2 id="gald3r-vault-share">gald3r vault share<a class="headerlink" href="#gald3r-vault-share" title="Permanent link">&para;</a></h2>
+<p>Collective Brain local sharing settings: private-always subset + bracket defaults (see docs/design/collective-brain/01_tiers.md).</p>
+<pre><code class="language-text">gald3r vault share [flags]
+</code></pre>
+<h2 id="gald3r-vault-share-check">gald3r vault share check<a class="headerlink" href="#gald3r-vault-share-check" title="Permanent link">&para;</a></h2>
+<p>Dry-run: would VAULT_REL_PATH be refused by the private-always gate for --to BRACKET? Reports a named reason, never a silent drop.</p>
+<pre><code class="language-text">gald3r vault share check VAULT_REL_PATH [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--to</code>, <code>--type</code>.</p>
+<h2 id="gald3r-vault-share-set">gald3r vault share set<a class="headerlink" href="#gald3r-vault-share-set" title="Permanent link">&para;</a></h2>
+<p>Update local Collective Brain sharing settings (offline; never calls world_tree -- see docs/design/collective-brain/01_tiers.md).</p>
+<pre><code class="language-text">gald3r vault share set [flags]
+</code></pre>
+<p>Command flags include <code>--add-private-path</code>, <code>--add-private-type</code>, <code>--default</code>, <code>--json</code>, <code>--remove-private-path</code>, <code>--remove-private-type</code>.</p>
+<h2 id="gald3r-vault-share-show">gald3r vault share show<a class="headerlink" href="#gald3r-vault-share-show" title="Permanent link">&para;</a></h2>
+<p>Show the local Collective Brain sharing settings (works offline; defaults to private if never set).</p>
+<pre><code class="language-text">gald3r vault share show [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-vault-trace">gald3r vault trace<a class="headerlink" href="#gald3r-vault-trace" title="Permanent link">&para;</a></h2>
+<p>Inspect a retrieval trajectory record by query id (from 'vault search'), or list recent records with --list.</p>
+<pre><code class="language-text">gald3r vault trace [QUERY-ID] [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--limit</code>, <code>--list</code>.</p>
+<h2 id="gald3r-vault-urls">gald3r vault urls<a class="headerlink" href="#gald3r-vault-urls" title="Permanent link">&para;</a></h2>
+<p>URL-watch registry: seed a link list, fetch on a cadence, and skip unchanged pages via content hash.</p>
+<pre><code class="language-text">gald3r vault urls [flags]
+</code></pre>
+<h2 id="gald3r-vault-urls-list">gald3r vault urls list<a class="headerlink" href="#gald3r-vault-urls-list" title="Permanent link">&para;</a></h2>
+<p>List tracked URLs and their fetch/retry state.</p>
+<pre><code class="language-text">gald3r vault urls list [flags]
+</code></pre>
+<p>Command flags include <code>--due</code>, <code>--json</code>.</p>
+<h2 id="gald3r-vault-urls-seed">gald3r vault urls seed<a class="headerlink" href="#gald3r-vault-urls-seed" title="Permanent link">&para;</a></h2>
+<p>Add pending URLs from a list file (one URL per line). Dry-run by default.</p>
+<pre><code class="language-text">gald3r vault urls seed [flags]
+</code></pre>
+<p>Command flags include <code>--apply</code>, <code>--file</code>, <code>--json</code>.</p>
+<h2 id="gald3r-vault-urls-summary">gald3r vault urls summary<a class="headerlink" href="#gald3r-vault-urls-summary" title="Permanent link">&para;</a></h2>
+<p>Print total/pending/fetched/failed/due counts across the tracked URL registry.</p>
+<pre><code class="language-text">gald3r vault urls summary [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-vault-urls-tick">gald3r vault urls tick<a class="headerlink" href="#gald3r-vault-urls-tick" title="Permanent link">&para;</a></h2>
+<p>Fetch up to --limit due URLs (oldest-first); skip a note rewrite when the content hash is unchanged.</p>
+<pre><code class="language-text">gald3r vault urls tick [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--limit</code>, <code>--no-commit</code>.</p>
+<h2 id="gald3r-vault-videos">gald3r vault videos<a class="headerlink" href="#gald3r-vault-videos" title="Permanent link">&para;</a></h2>
+<p>YouTube playlist/video watcher: detects new videos, pulls transcripts into the vault. Refuses loudly (never a silent capture-only note) when the backend is unavailable.</p>
+<pre><code class="language-text">gald3r vault videos [flags]
+</code></pre>
+<h2 id="gald3r-vault-videos-schedule">gald3r vault videos schedule<a class="headerlink" href="#gald3r-vault-videos-schedule" title="Permanent link">&para;</a></h2>
+<p>Configure the real scheduler's YouTube watch job.</p>
+<pre><code class="language-text">gald3r vault videos schedule [flags]
+</code></pre>
+<p>Command flags include <code>--allow-spend</code>, <code>--cron</code>, <code>--paused</code>.</p>
+<h2 id="gald3r-vault-videos-summary">gald3r vault videos summary<a class="headerlink" href="#gald3r-vault-videos-summary" title="Permanent link">&para;</a></h2>
+<p>Print the registry rollup: watch counts, total ingested, and whether YOUTUBE_API_KEY is configured.</p>
+<pre><code class="language-text">gald3r vault videos summary [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-vault-videos-tick">gald3r vault videos tick<a class="headerlink" href="#gald3r-vault-videos-tick" title="Permanent link">&para;</a></h2>
+<p>Check every watched playlist/video for new arrivals, ingesting real transcripts only.</p>
+<pre><code class="language-text">gald3r vault videos tick [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--limit</code>, <code>--no-commit</code>.</p>
+<h2 id="gald3r-vault-videos-watch">gald3r vault videos watch<a class="headerlink" href="#gald3r-vault-videos-watch" title="Permanent link">&para;</a></h2>
+<p>Manage watched playlists and individual videos.</p>
+<pre><code class="language-text">gald3r vault videos watch [flags]
+</code></pre>
+<h2 id="gald3r-vault-videos-watch-add">gald3r vault videos watch add<a class="headerlink" href="#gald3r-vault-videos-watch-add" title="Permanent link">&para;</a></h2>
+<p>Start watching a playlist or a single video -- accepts a URL or a bare id.</p>
+<pre><code class="language-text">gald3r vault videos watch add TARGET [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--kind</code>.</p>
+<h2 id="gald3r-vault-videos-watch-list">gald3r vault videos watch list<a class="headerlink" href="#gald3r-vault-videos-watch-list" title="Permanent link">&para;</a></h2>
+<p>List every watched playlist and video.</p>
+<pre><code class="language-text">gald3r vault videos watch list [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-vault-videos-watch-pause">gald3r vault videos watch pause<a class="headerlink" href="#gald3r-vault-videos-watch-pause" title="Permanent link">&para;</a></h2>
+<p>pause one watched playlist or video without resetting its history.</p>
+<pre><code class="language-text">gald3r vault videos watch pause TARGET [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--kind</code>.</p>
+<h2 id="gald3r-vault-videos-watch-remove">gald3r vault videos watch remove<a class="headerlink" href="#gald3r-vault-videos-watch-remove" title="Permanent link">&para;</a></h2>
+<p>Stop watching a playlist or video -- accepts a URL or a bare id.</p>
+<pre><code class="language-text">gald3r vault videos watch remove TARGET [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--kind</code>.</p>
+<h2 id="gald3r-vault-videos-watch-resume">gald3r vault videos watch resume<a class="headerlink" href="#gald3r-vault-videos-watch-resume" title="Permanent link">&para;</a></h2>
+<p>resume one watched playlist or video without resetting its history.</p>
+<pre><code class="language-text">gald3r vault videos watch resume TARGET [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--kind</code>.</p>
+<h2 id="gald3r-vault-videos-watch-trigger">gald3r vault videos watch trigger<a class="headerlink" href="#gald3r-vault-videos-watch-trigger" title="Permanent link">&para;</a></h2>
+<p>trigger one watched playlist or video without resetting its history.</p>
+<pre><code class="language-text">gald3r vault videos watch trigger TARGET [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--kind</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.top", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+    
+  </body>
+</html>
