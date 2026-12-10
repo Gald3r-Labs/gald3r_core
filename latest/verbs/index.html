@@ -2519,15 +2519,9 @@ the implementer side, and a fresh review can always be requested without "spendi
 and replaces whatever <code>gald3r</code> currently resolves to on <code>PATH</code> â€” <code>--dry-run</code> prints the plan
 without touching anything network-side; <code>--release TAG</code> pins a specific version instead of
 latest; <code>--require-verification</code> fails closed if the download's integrity can't be checked. On
-Windows this is a <strong>safe, fail-closed transaction across both shipped binaries</strong>: <code>gald3r.exe</code>
-(console subsystem â€” the one you invoke from a terminal or script; always prints and returns a
-real exit code) and <code>gald3rw.exe</code> (GUI subsystem â€” used for spawns from a process that must
-never flash a console window, such as an IDE hook or the Throne desktop app). If either binary
-is locked by a running process, the update aborts with a clear message naming the locked file
-and rolls back any partial replace rather than leaving you with a mismatched pair; <code>gald3r
-shutdown</code> (above) stops the common lock-holders first. <code>gald3r doctor</code> reports when the two
-binaries disagree on <code>--version</code>. Always invoke <code>gald3r</code>, not <code>gald3rw</code>, from a terminal or
-script.</p>
+Windows, a running process can lock a program file; <code>gald3r shutdown</code> (above) stops the common
+lock-holders first. Version 5 also installed <code>gald3rw.exe</code> beside <code>gald3r.exe</code>. Version 6 packages
+do not include it: call <code>gald3r</code> from terminals, scripts and editor configurations.</p>
 <hr />
 <p>Not every verb above is exercised in the <a href="../quickstart/">quickstart</a> â€” this page's job is to
 be a map of what exists, not a tutorial for each one. <code>gald3r &lt;verb&gt; --help</code> (and <code>gald3r &lt;verb&gt;

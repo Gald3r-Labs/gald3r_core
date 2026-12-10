@@ -1912,41 +1912,12 @@ the rest. Both subcommands default to dry-run; nothing changes on disk until you
 apply flag they document.</p>
 <h2 id="common-issues">Common issues<a class="headerlink" href="#common-issues" title="Permanent link">&para;</a></h2>
 <h3 id="windows-gald3r-returns-instantly-with-no-output-at-all-blank-exit-code">Windows: <code>gald3r</code> returns instantly with no output at all (blank exit code)<a class="headerlink" href="#windows-gald3r-returns-instantly-with-no-output-at-all-blank-exit-code" title="Permanent link">&para;</a></h3>
-<p>If you hit this, you're almost certainly invoking <strong><code>gald3rw.exe</code></strong> directly (the GUI-attach
-binary) from a console-less host, or you have a stale single-binary install still on <code>PATH</code>.
-Install the <a href="../install/">current suite</a> and refresh the editor overlay with <code>gald3r platform install</code> and invoke <code>gald3r</code>, not <code>gald3rw</code>, from a shell.</p>
-<p><strong>The two-exe contract:</strong> the Windows release ships TWO executables on <code>PATH</code>:</p>
-<table>
-<thead>
-<tr>
-<th>Binary</th>
-<th>PE subsystem</th>
-<th>Use it for</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>gald3r.exe</code></td>
-<td>Console (3)</td>
-<td>Terminals, scripts, scheduled tasks, AI-agent shells — anywhere you type <code>gald3r</code> yourself or a script invokes it directly. Always waits, always prints, always returns a real exit code — including from a console-less PowerShell host.</td>
-</tr>
-<tr>
-<td><code>gald3rw.exe</code></td>
-<td>GUI (2), attach</td>
-<td>Throne, IDE hooks, the Valkyrie connector, and any other spawn from a process that must never flash a console window. Interactive terminal usage still prints normally; a console-less parent gets zero console flash and no output — by design, since nothing is watching for it there.</td>
-</tr>
-</tbody>
-</table>
-<p>If you are deliberately invoking <code>gald3rw.exe</code> yourself (uncommon — it exists for
-programmatic/GUI-parented spawns, not interactive use) and want its output anyway, any
-of these forms works:</p>
-<pre><code class="language-powershell">cmd /c &quot;gald3rw --version&quot;          # cmd allocates a console; output flows normally
-</code></pre>
-<pre><code class="language-powershell">Start-Process gald3rw -ArgumentList &quot;--version&quot; -NoNewWindow -Wait `
-  -RedirectStandardOutput out.txt   # explicit handles bypass console attachment
-</code></pre>
-<p>Normal interactive terminals (Windows Terminal, VS Code/Cursor terminal panels, <code>cmd.exe</code>,
-Git Bash) and CI runners are unaffected either way.</p>
+<p>If you hit this, you're almost certainly running <strong><code>gald3rw.exe</code></strong>, a second Windows program
+that version 5 installed beside <code>gald3r.exe</code>. It prints nothing when its parent has no console.
+Version 6 packages do not include it.</p>
+<p>Install the <a href="../install/">current suite</a>, refresh the editor overlay with <code>gald3r platform install</code>,
+and invoke <code>gald3r</code>. If an editor configuration, script or scheduled task still names
+<code>gald3rw.exe</code>, change it to <code>gald3r.exe</code>.</p>
 <h3 id="gald3r-command-not-found-binary-not-on-path">"gald3r: command not found" / binary not on PATH<a class="headerlink" href="#gald3r-command-not-found-binary-not-on-path" title="Permanent link">&para;</a></h3>
 <p>You installed the signed release but its install directory isn't on <code>PATH</code>, or you edited
 <code>PATH</code> in a terminal that was already open. See <a href="../install/"><code>install.md</code></a> — and fully
