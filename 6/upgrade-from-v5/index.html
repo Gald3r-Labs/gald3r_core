@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://docs.gald3r.ai/6/upgrade-from-v5/">
+        <link rel="canonical" href="https://gald3r.ai/6/upgrade-from-v5/">
       
       
         <link rel="prev" href="../install/">
@@ -764,6 +764,19 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Upgrade from version 5
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -775,6 +788,43 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#unattended-setup-after-upgrading" class="md-nav__link">
+    <span class="md-ellipsis">
+      Unattended setup after upgrading
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multiple-projects-and-error-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      Multiple projects and error reports
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1502,6 +1552,32 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#unattended-setup-after-upgrading" class="md-nav__link">
+    <span class="md-ellipsis">
+      Unattended setup after upgrading
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multiple-projects-and-error-reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      Multiple projects and error reports
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -1522,13 +1598,18 @@
 <h1 id="upgrade-a-version-5-project">Upgrade a version 5 project<a class="headerlink" href="#upgrade-a-version-5-project" title="Permanent link">&para;</a></h1>
 <ol>
 <li>Record your installed v5 tag and installer. Close active agents and back up the project, its hidden project state and its board. Verify the backup opens on a separate machine or isolated copy before switching.</li>
-<li>Install the 6.0.0 suite for your system. Start a fresh terminal and run <code>gald3r --version</code>. Check the command resolves to the new binary.</li>
+<li>Install the 6.2.61 suite for your system. Start a fresh terminal and run <code>gald3r --version</code>. Check the command resolves to the new binary.</li>
 <li>From the existing project directory run <code>gald3r upgrade --dry-run</code>. Read the source board, project identity, proposed database changes and machine switch. Resolve unexpected identities, open writers or unreadable items before proceeding.</li>
 <li>Run <code>gald3r upgrade</code> interactively. Review the prompts, including any unsaved SQLite changes. Start with one project. Keep the recovery paths printed by the command.</li>
 <li>Compare task and bug counts, descriptions, history and attachments with the original. Open the project with Claude Code or Cursor and verify board access. Keep your backup through acceptance.</li>
 </ol>
 <p>If verification fails, stop writes and preserve the upgrade output and any post-upgrade work. Restore the verified v5 backup in an isolated location with its matching v5 tools before switching back. Changing the latest download on GitHub does not restore a migrated board.</p>
 <p>Version 6 receives fixes from launch. Historical version 5 packages remain available by tag. Report migration failures with the two versions and the failing step, omitting board data and credentials.</p>
+<h2 id="unattended-setup-after-upgrading">Unattended setup after upgrading<a class="headerlink" href="#unattended-setup-after-upgrading" title="Permanent link">&para;</a></h2>
+<p>Existing 6.0 scripts can continue to run <code>gald3r setup --sdlc full</code>. For a new project, the CLI prints that it assumed <code>software_development</code>. To set the type explicitly, run <code>gald3r setup --scaffold software_development --sdlc full</code>. Setup on an existing project uses its recorded type, and a repair without workflow flags preserves its recorded workflow.</p>
+<h2 id="multiple-projects-and-error-reports">Multiple projects and error reports<a class="headerlink" href="#multiple-projects-and-error-reports" title="Permanent link">&para;</a></h2>
+<p>Run <code>gald3r upgrade --all</code> to process registered projects one at a time. For a first migration, use <code>gald3r upgrade --dry-run</code> inside one project, review its plan, then run <code>gald3r upgrade</code>. Verify the imported board and bug history before upgrading the remaining projects.</p>
+<p>If the command refuses the upgrade, keep its log and the original database files, including any SQLite WAL files. From the project directory, prepare a report with <code>gald3r gfix --command "gald3r upgrade"</code>. Review the local draft before submitting with <code>gald3r gfix --confirm</code>.</p>
 
 
 

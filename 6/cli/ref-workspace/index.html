@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://docs.gald3r.ai/6/cli/ref-workspace/">
+        <link rel="canonical" href="https://gald3r.ai/6/cli/ref-workspace/">
       
       
       
@@ -1763,6 +1763,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#gald3r-workspace-member-license" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace member license
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#gald3r-workspace-member-list" class="md-nav__link">
     <span class="md-ellipsis">
       gald3r workspace member list
@@ -1844,6 +1853,24 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#gald3r-workspace-order-intake" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace order intake
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-order-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace order link
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#gald3r-workspace-order-migrate" class="md-nav__link">
     <span class="md-ellipsis">
       gald3r workspace order migrate
@@ -1856,6 +1883,24 @@
   <a href="#gald3r-workspace-order-progress" class="md-nav__link">
     <span class="md-ellipsis">
       gald3r workspace order progress
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-order-track" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace order track
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-workspace-order-unlink" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r workspace order unlink
     </span>
   </a>
   
@@ -2222,10 +2267,10 @@
 </code></pre>
 <p>Command flags include <code>--json</code>, <code>--project-root</code>, <code>--quiet</code>.</p>
 <h2 id="gald3r-workspace-init">gald3r workspace init<a class="headerlink" href="#gald3r-workspace-init" title="Permanent link">&para;</a></h2>
-<p>Make this project a workspace controller (safe to run again); add members with <code>workspace member add</code>.</p>
+<p>Make this project a workspace controller, typed as one (safe to run again); add members with <code>workspace member add</code>.</p>
 <pre><code class="language-text">gald3r workspace init [flags]
 </code></pre>
-<p>Command flags include <code>--json</code>, <code>--name</code>, <code>--project-root</code>.</p>
+<p>Command flags include <code>--dry-run</code>, <code>--json</code>, <code>--name</code>, <code>--project-root</code>.</p>
 <h2 id="gald3r-workspace-member">gald3r workspace member<a class="headerlink" href="#gald3r-workspace-member" title="Permanent link">&para;</a></h2>
 <p>Workspace-Control member-repo marker governance (guard/bootstrap/remediate/promote/validate).</p>
 <pre><code class="language-text">gald3r workspace member [flags]
@@ -2234,7 +2279,7 @@
 <p>Add the gald3r project at PATH as a member of the workspace this project controls (safe to run again).</p>
 <pre><code class="language-text">gald3r workspace member add PATH [flags]
 </code></pre>
-<p>Command flags include <code>--id</code>, <code>--json</code>, <code>--project-root</code>, <code>--role</code>.</p>
+<p>Command flags include <code>--id</code>, <code>--json</code>, <code>--license</code>, <code>--project-root</code>, <code>--role</code>.</p>
 <h2 id="gald3r-workspace-member-bootstrap">gald3r workspace member bootstrap<a class="headerlink" href="#gald3r-workspace-member-bootstrap" title="Permanent link">&para;</a></h2>
 <p>Bootstrap the marker-only .gald3r/ for a member repo.</p>
 <pre><code class="language-text">gald3r workspace member bootstrap [flags]
@@ -2245,6 +2290,11 @@
 <pre><code class="language-text">gald3r workspace member guard [TARGET_PATH] [flags]
 </code></pre>
 <p>Command flags include <code>--allow-marker-init</code>, <code>--dot-gald3r-path</code>, <code>--dot-gald3r-path-file</code>, <code>--json</code>, <code>--manifest-path</code>, <code>--target-path</code>, <code>--target-path-file</code>, <code>--warn-only</code>.</p>
+<h2 id="gald3r-workspace-member-license">gald3r workspace member license<a class="headerlink" href="#gald3r-workspace-member-license" title="Permanent link">&para;</a></h2>
+<p>Set a member's license posture (FSL-1.1-Apache or Proprietary).</p>
+<pre><code class="language-text">gald3r workspace member license ID POSTURE [flags]
+</code></pre>
+<p>Command flags include <code>--json</code>, <code>--project-root</code>.</p>
 <h2 id="gald3r-workspace-member-list">gald3r workspace member list<a class="headerlink" href="#gald3r-workspace-member-list" title="Permanent link">&para;</a></h2>
 <p>List the members of the workspace this project controls (--all adds removed ones).</p>
 <pre><code class="language-text">gald3r workspace member list [flags]
@@ -2289,6 +2339,16 @@
 <pre><code class="language-text">gald3r workspace order complete ORDER_ID [flags]
 </code></pre>
 <p>Command flags include <code>--from</code>, <code>--json</code>, <code>--note</code>, <code>--project-root</code>, <code>--remote-task-id</code>.</p>
+<h2 id="gald3r-workspace-order-intake">gald3r workspace order intake<a class="headerlink" href="#gald3r-workspace-order-intake" title="Permanent link">&para;</a></h2>
+<p>Take pending controller work orders into this member's board.</p>
+<pre><code class="language-text">gald3r workspace order intake [flags]
+</code></pre>
+<p>Command flags include <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-order-link">gald3r workspace order link<a class="headerlink" href="#gald3r-workspace-order-link" title="Permanent link">&para;</a></h2>
+<p>Change the existing member tasks or bugs linked to a work order.</p>
+<pre><code class="language-text">gald3r workspace order link ORDER MEMBER ITEM... [flags]
+</code></pre>
+<p>Command flags include <code>--project-root</code>.</p>
 <h2 id="gald3r-workspace-order-migrate">gald3r workspace order migrate<a class="headerlink" href="#gald3r-workspace-order-migrate" title="Permanent link">&para;</a></h2>
 <p>Rewrite this project's own sent_orders ledger onto the unified Work-Order schema. Dry-run unless --apply.</p>
 <pre><code class="language-text">gald3r workspace order migrate [flags]
@@ -2299,6 +2359,16 @@
 <pre><code class="language-text">gald3r workspace order progress ORDER_ID [flags]
 </code></pre>
 <p>Command flags include <code>--from</code>, <code>--json</code>, <code>--note</code>, <code>--project-root</code>, <code>--remote-task-id</code>.</p>
+<h2 id="gald3r-workspace-order-track">gald3r workspace order track<a class="headerlink" href="#gald3r-workspace-order-track" title="Permanent link">&para;</a></h2>
+<p>Link a controller task or bug to required member items.</p>
+<pre><code class="language-text">gald3r workspace order track TRACKER MEMBER=ITEM... [flags]
+</code></pre>
+<p>Command flags include <code>--project-root</code>.</p>
+<h2 id="gald3r-workspace-order-unlink">gald3r workspace order unlink<a class="headerlink" href="#gald3r-workspace-order-unlink" title="Permanent link">&para;</a></h2>
+<p>Change the existing member tasks or bugs linked to a work order.</p>
+<pre><code class="language-text">gald3r workspace order unlink ORDER MEMBER ITEM... [flags]
+</code></pre>
+<p>Command flags include <code>--project-root</code>.</p>
 <h2 id="gald3r-workspace-order-verify">gald3r workspace order verify<a class="headerlink" href="#gald3r-workspace-order-verify" title="Permanent link">&para;</a></h2>
 <p>Mark an inbound Work Order "verified" in THIS project's own received_orders mirror (member-side; never writes the controller's .gald3r/).</p>
 <pre><code class="language-text">gald3r workspace order verify ORDER_ID [flags]

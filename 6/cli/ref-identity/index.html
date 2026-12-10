@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://docs.gald3r.ai/6/cli/ref-identity/">
+        <link rel="canonical" href="https://gald3r.ai/6/cli/ref-identity/">
       
       
       
@@ -1519,6 +1519,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#gald3r-identity-set-user-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r identity set-user-name
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1552,12 +1561,16 @@
 <p>Backfill gald3r_lineage_epoch + canonical user_name into an EXISTING .gald3r/.identity file (dry-run by default; --apply to write).</p>
 <pre><code class="language-text">gald3r identity normalize [flags]
 </code></pre>
-<p>Command flags include <code>--apply</code>, <code>--force</code>, <code>--json</code>, <code>--path</code>, <code>--root</code>.</p>
+<p>Command flags include <code>--apply</code>, <code>--force</code>, <code>--json</code>, <code>--path</code>, <code>--paths-only</code>, <code>--root</code>.</p>
 <h2 id="gald3r-identity-retarget">gald3r identity retarget<a class="headerlink" href="#gald3r-identity-retarget" title="Permanent link">&para;</a></h2>
 <p>Re-own a moved/cloned .gald3r/ project: rewrite project_name/project_path/[project_id] across every mirrored identity surface.</p>
 <pre><code class="language-text">gald3r identity retarget [flags]
 </code></pre>
 <p>Command flags include <code>--apply</code>, <code>--json</code>, <code>--name</code>, <code>--path</code>, <code>--project-root</code>, <code>--regenerate-id</code>.</p>
+<h2 id="gald3r-identity-set-user-name">gald3r identity set-user-name<a class="headerlink" href="#gald3r-identity-set-user-name" title="Permanent link">&para;</a></h2>
+<p>Set the machine-wide owner name for new projects and update the database person.</p>
+<pre><code class="language-text">gald3r identity set-user-name NAME [flags]
+</code></pre>
 
 
 

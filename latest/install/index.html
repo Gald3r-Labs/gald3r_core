@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://docs.gald3r.ai/6/install/">
+        <link rel="canonical" href="https://gald3r.ai/6/install/">
       
       
         <link rel="prev" href="..">
@@ -926,6 +926,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#join-a-teammates-checkout" class="md-nav__link">
+    <span class="md-ellipsis">
+      Join a teammate’s checkout
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1828,6 +1837,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#join-a-teammates-checkout" class="md-nav__link">
+    <span class="md-ellipsis">
+      Join a teammate’s checkout
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1848,9 +1866,11 @@
 
 
 <h1 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h1>
+<p>If you have 6.1.182 or 6.1.183, run <code>gald3r install update</code> when World Tree offers 6.2.61. If you have 6.0.0 or 6.1.181, install the current package manually once. Windows users can choose the signed MSI or the portable ZIP.</p>
 <p><code>gald3r</code> is a single compiled binary (<code>gald3r_core</code>, implemented in Go) that runs the same way
 on Windows, macOS, and Linux. This page covers every supported install path, in the order you
 should try them.</p>
+<p>On Windows the signed MSI installs for the current user without a separate Python installation. It uses the default install and data locations. To place the programs yourself, use the ZIP and keep its contents together. After installation open a new terminal, run <code>gald3r -v</code>, and check for Windows build <code>20261207fix182</code>.</p>
 <h2 id="which-path-should-i-use">Which path should I use?<a class="headerlink" href="#which-path-should-i-use" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1879,30 +1899,30 @@ should try them.</p>
 </tbody>
 </table>
 <h2 id="1-signed-binary-and-per-os-installers-recommended-works-today">1. Signed binary and per-OS installers (recommended — works today)<a class="headerlink" href="#1-signed-binary-and-per-os-installers-recommended-works-today" title="Permanent link">&para;</a></h2>
-<p>Download the package for your system and its SHA256SUMS from <a href="https://github.com/Gald3r-Labs/gald3r/releases/tag/v6.0.0">Gald3r 6.0.0</a>. For projects staying on V5, <a href="https://github.com/Gald3r-Labs/gald3r_core/releases/tag/v5.1.5">download V5.1.5</a>.</p>
+<p>Download the package for your system and its SHA256SUMS from <a href="https://github.com/Gald3r-Labs/gald3r/releases/tag/v6.2.61">Gald3r 6.2.61</a>. For projects staying on V5, <a href="https://github.com/Gald3r-Labs/gald3r_core/releases/tag/v5.1.5">download V5.1.5</a>.</p>
 <table>
 <thead>
 <tr>
 <th>System</th>
-<th>Install Gald3r 6.0.0</th>
+<th>Install Gald3r 6.2.61</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Windows x64</td>
-<td>Download the ZIP and Python helper together. With Python 3.12 or later, run <code>python gald3r-install-windows.py --file gald3r-6.0.0-windows-amd64.zip --sha256 0bae5ef11d8f2c8c068c686f459aed181dcb0213f914d9eee16449095a523d8e</code>. Open a fresh terminal.</td>
+<td>Download the signed Windows MSI, double-click it and follow the installation wizard. Open a fresh terminal and run <code>gald3r --version</code>. The ZIP is available for portable use.</td>
 </tr>
 <tr>
 <td>macOS on Apple silicon</td>
-<td>Verify the checksum, then open <code>gald3r-6.0.0-darwin-arm64.pkg</code>. The signed and notarized installer requests administrator approval.</td>
+<td>Verify the checksum, then open <code>gald3r-6.2.61-darwin-arm64.pkg</code>. The signed and notarized installer requests administrator approval.</td>
 </tr>
 <tr>
 <td>Linux x86-64</td>
-<td>Verify the checksum, then run <code>tar xzf gald3r-6.0.0-linux-amd64.tar.gz</code>. Add the extracted suite directory to PATH.</td>
+<td>Verify the checksum, then run <code>tar xzf gald3r-6.2.61-linux-amd64.tar.gz</code>. Add the extracted suite directory to PATH.</td>
 </tr>
 </tbody>
 </table>
-<p>Run <code>gald3r --version</code> after installation. The stable release reports build <code>2026-12-02f</code>. <a href="https://github.com/Gald3r-Labs/gald3r/releases/tag/v6.0.0">Download packages and SHA256SUMS</a>.</p>
+<p>Run <code>gald3r --version</code> after installation. <a href="https://github.com/Gald3r-Labs/gald3r/releases/tag/v6.2.61">Download packages and SHA256SUMS</a>.</p>
 <p>Check <code>gald3r --version</code>. From a new project run <code>gald3r setup --platform claude</code> or <code>gald3r setup --platform cursor</code>. For an existing v5 board follow the <a href="../upgrade-from-v5/">upgrade guide</a>.</p>
 <h2 id="2-from-source-go-for-contributors">2. From source (Go) — for contributors<a class="headerlink" href="#2-from-source-go-for-contributors" title="Permanent link">&para;</a></h2>
 <p><strong>Users should install the signed binaries above.</strong> This path exists for people contributing to
@@ -2044,7 +2064,7 @@ event in its intended host; an already-running IDE may retain an older PATH.</p>
 <h2 id="upgrading-an-existing-install">Upgrading an existing install<a class="headerlink" href="#upgrading-an-existing-install" title="Permanent link">&para;</a></h2>
 <p>Coming from version 5? Install the version 6 suite and follow <a href="../upgrade-from-v5/">Upgrade from version 5</a>. For a suite update, use the package from the matching release.</p>
 <h3 id="stop-the-local-fleet-before-replacing-files">Stop the local fleet before replacing files<a class="headerlink" href="#stop-the-local-fleet-before-replacing-files" title="Permanent link">&para;</a></h3>
-<p>Close applications using the installation. Inspect the processes with <code>gald3r shutdown --dry-run</code>. Save your work before requesting cooperative shutdown. Reopen editor-hosted connections after installing.</p>
+<p>For a Windows MSI upgrade, leave the machine host and editor MCP connections running. Existing sessions continue with their current executable. New sessions use the updated version. Save your work and close foreground Gald3r apps such as Throne before installing.</p>
 <h3 id="getting-the-longship-tui-for-the-first-time">Getting the Longship TUI for the first time<a class="headerlink" href="#getting-the-longship-tui-for-the-first-time" title="Permanent link">&para;</a></h3>
 <p>Longship ships with the suite. See <a href="../longship/#launching-it">Launching Longship</a>.</p>
 <h2 id="confirm-the-install-is-healthy">Confirm the install is healthy<a class="headerlink" href="#confirm-the-install-is-healthy" title="Permanent link">&para;</a></h2>
@@ -2065,6 +2085,9 @@ other console-less-parented spawn that must never flash a console window). Type
 <a href="../troubleshooting/#windows-gald3r-returns-instantly-with-no-output-at-all-blank-exit-code">Troubleshooting → "Windows: <code>gald3r</code> returns instantly with no
 output"</a>.</p>
 </blockquote>
+<h2 id="join-a-teammates-checkout">Join a teammate’s checkout<a class="headerlink" href="#join-a-teammates-checkout" title="Permanent link">&para;</a></h2>
+<p>In a fresh clone, run <code>gald3r setup join PROJECT_UUID --org-id ORGANIZATION_UUID</code> with your own company sign-in. Ask the project owner for the two UUIDs. You can work on the assigned repository without downloading the entire workspace.</p>
+<p>If an older client already imported this checkout, add <code>--reconcile-import</code> to the join command. Gald3r backs up the database and board files, checks them against the original import, and pulls the company board. It stops and identifies a local edit or renamed task file that needs your attention. If the database schema is older, run <code>gald3r db start</code>, then retry the join.</p>
 
 
 

@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://docs.gald3r.ai/6/cli/changes/">
+        <link rel="canonical" href="https://gald3r.ai/6/cli/changes/">
       
       
       
@@ -1493,9 +1493,9 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#added-291" class="md-nav__link">
+  <a href="#added-322" class="md-nav__link">
     <span class="md-ellipsis">
-      Added (291)
+      Added (322)
     </span>
   </a>
   
@@ -1530,8 +1530,8 @@
 
 
 <h1 id="cli-changes-since-v515">CLI changes since v5.1.5<a class="headerlink" href="#cli-changes-since-v515" title="Permanent link">&para;</a></h1>
-<p>The registered path count goes from 691 to 981. A path can remain registered while its flags or behavior change. Hidden paths and groups are included in this comparison.</p>
-<h2 id="added-291">Added (291)<a class="headerlink" href="#added-291" title="Permanent link">&para;</a></h2>
+<p>The registered path count goes from 691 to 1,012. A path can remain registered while its flags or behavior change. Hidden paths and groups are included in this comparison.</p>
+<h2 id="added-322">Added (322)<a class="headerlink" href="#added-322" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>gald3r board reconcile-legacy-leases</code></li>
 <li><code>gald3r board retire-orphan-artifact</code></li>
@@ -1539,6 +1539,7 @@
 <li><code>gald3r bug review-fail</code></li>
 <li><code>gald3r bug review-reject</code></li>
 <li><code>gald3r bug stage</code></li>
+<li><code>gald3r bug undelete</code></li>
 <li><code>gald3r companion</code></li>
 <li><code>gald3r companion add</code></li>
 <li><code>gald3r companion list</code></li>
@@ -1580,16 +1581,22 @@
 <li><code>gald3r db backfill-uuids</code></li>
 <li><code>gald3r db backup</code></li>
 <li><code>gald3r db backups</code></li>
+<li><code>gald3r db break-glass</code></li>
+<li><code>gald3r db break-glass query</code></li>
+<li><code>gald3r db break-glass run</code></li>
 <li><code>gald3r db filing-policy</code></li>
 <li><code>gald3r db filing-policy set</code></li>
 <li><code>gald3r db filing-policy show</code></li>
 <li><code>gald3r db import-board</code></li>
 <li><code>gald3r db import-foreign</code></li>
 <li><code>gald3r db import-markdown-history</code></li>
+<li><code>gald3r db missing-projects</code></li>
 <li><code>gald3r db move-project-account</code></li>
 <li><code>gald3r db port</code></li>
 <li><code>gald3r db regen-drain</code></li>
 <li><code>gald3r db relink-workspace-repos</code></li>
+<li><code>gald3r db remove-project</code></li>
+<li><code>gald3r db rename-project</code></li>
 <li><code>gald3r db render-history</code></li>
 <li><code>gald3r db reset</code></li>
 <li><code>gald3r db restore-backup</code></li>
@@ -1603,6 +1610,9 @@
 <li><code>gald3r db world-tree-sync</code></li>
 <li><code>gald3r db writes-since-import</code></li>
 <li><code>gald3r decision status</code></li>
+<li><code>gald3r deleted</code></li>
+<li><code>gald3r deleted list</code></li>
+<li><code>gald3r deleted show</code></li>
 <li><code>gald3r drift</code></li>
 <li><code>gald3r drift score</code></li>
 <li><code>gald3r feature create</code></li>
@@ -1613,6 +1623,11 @@
 <li><code>gald3r file replace</code></li>
 <li><code>gald3r file show</code></li>
 <li><code>gald3r file write</code></li>
+<li><code>gald3r games</code></li>
+<li><code>gald3r games adventure</code></li>
+<li><code>gald3r games hangman</code></li>
+<li><code>gald3r games list</code></li>
+<li><code>gald3r games request</code></li>
 <li><code>gald3r git</code></li>
 <li><code>gald3r git clean-commit</code></li>
 <li><code>gald3r git codeowners-gen</code></li>
@@ -1622,9 +1637,13 @@
 <li><code>gald3r host autostart</code></li>
 <li><code>gald3r host discover</code></li>
 <li><code>gald3r host gfix</code></li>
+<li><code>gald3r host hold</code></li>
+<li><code>gald3r host logon-start</code></li>
 <li><code>gald3r host projects</code></li>
 <li><code>gald3r host register</code></li>
+<li><code>gald3r host release</code></li>
 <li><code>gald3r host serve</code></li>
+<li><code>gald3r host start</code></li>
 <li><code>gald3r host status</code></li>
 <li><code>gald3r host stop</code></li>
 <li><code>gald3r host upgrades</code></li>
@@ -1632,6 +1651,7 @@
 <li><code>gald3r host upgrades run-all</code></li>
 <li><code>gald3r host upgrades run-next</code></li>
 <li><code>gald3r identity check</code></li>
+<li><code>gald3r identity set-user-name</code></li>
 <li><code>gald3r install markdown</code></li>
 <li><code>gald3r install path</code></li>
 <li><code>gald3r integration-associate-repository</code></li>
@@ -1684,6 +1704,7 @@
 <li><code>gald3r output html</code></li>
 <li><code>gald3r output json</code></li>
 <li><code>gald3r output toon</code></li>
+<li><code>gald3r owner-retry</code></li>
 <li><code>gald3r platform matrix</code></li>
 <li><code>gald3r platform report</code></li>
 <li><code>gald3r platform roster-parity</code></li>
@@ -1733,8 +1754,12 @@
 <li><code>gald3r review-repository-recover</code></li>
 <li><code>gald3r review-repository-relocate</code></li>
 <li><code>gald3r scheduler cartograph</code></li>
+<li><code>gald3r setup join</code></li>
 <li><code>gald3r skill-index</code></li>
 <li><code>gald3r skill-index generate</code></li>
+<li><code>gald3r sto</code></li>
+<li><code>gald3r sto status</code></li>
+<li><code>gald3r sto sync</code></li>
 <li><code>gald3r subsystem bootstrap-tags</code></li>
 <li><code>gald3r subsystem create</code></li>
 <li><code>gald3r subsystem diagrams</code></li>
@@ -1744,6 +1769,7 @@
 <li><code>gald3r task review-depth</code></li>
 <li><code>gald3r task review-reject</code></li>
 <li><code>gald3r task stage</code></li>
+<li><code>gald3r task undelete</code></li>
 <li><code>gald3r task verify-commands</code></li>
 <li><code>gald3r throne</code></li>
 <li><code>gald3r upgrade</code></li>
@@ -1787,13 +1813,18 @@
 <li><code>gald3r workspace inbox check</code></li>
 <li><code>gald3r workspace init</code></li>
 <li><code>gald3r workspace member add</code></li>
+<li><code>gald3r workspace member license</code></li>
 <li><code>gald3r workspace member list</code></li>
 <li><code>gald3r workspace member remove</code></li>
 <li><code>gald3r workspace order</code></li>
 <li><code>gald3r workspace order ack</code></li>
 <li><code>gald3r workspace order complete</code></li>
+<li><code>gald3r workspace order intake</code></li>
+<li><code>gald3r workspace order link</code></li>
 <li><code>gald3r workspace order migrate</code></li>
 <li><code>gald3r workspace order progress</code></li>
+<li><code>gald3r workspace order track</code></li>
+<li><code>gald3r workspace order unlink</code></li>
 <li><code>gald3r workspace order verify</code></li>
 <li><code>gald3r workspace residents</code></li>
 <li><code>gald3r workspace residents start</code></li>

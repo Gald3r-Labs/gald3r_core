@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://docs.gald3r.ai/6/cli/ref-task/">
+        <link rel="canonical" href="https://gald3r.ai/6/cli/ref-task/">
       
       
       
@@ -1790,6 +1790,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#gald3r-task-undelete" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r task undelete
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#gald3r-task-update" class="md-nav__link">
     <span class="md-ellipsis">
       gald3r task update
@@ -1855,7 +1864,7 @@
 <p>Create a new task</p>
 <pre><code class="language-text">gald3r task add TITLE [flags]
 </code></pre>
-<p>Command flags include <code>--ac</code>, <code>--acceptance-criteria-file</code>, <code>--allow-similar</code>, <code>--depends</code>, <code>--description</code>, <code>--description-file</code>, <code>--epic</code>, <code>--external-ref</code>, <code>--impacted</code>, <code>--json</code>, <code>--milestone</code>, <code>--objective</code>, <code>--origin</code>, <code>--priority</code>, <code>--priority-score</code>, <code>--requestor-verbatim</code>, <code>--sdlc-mode</code>, <code>--stage</code>, <code>--subsystem</code>, <code>--target-repo</code>, <code>--type</code>, <code>--why</code>, <code>--workspace-repo</code>.</p>
+<p>Command flags include <code>--ac</code>, <code>--acceptance-criteria-file</code>, <code>--allow-similar</code>, <code>--controller-only-reason</code>, <code>--depends</code>, <code>--description</code>, <code>--description-file</code>, <code>--epic</code>, <code>--external-ref</code>, <code>--impacted</code>, <code>--json</code>, <code>--member-item</code>, <code>--milestone</code>, <code>--objective</code>, <code>--origin</code>, <code>--priority</code>, <code>--priority-score</code>, <code>--requestor-verbatim</code>, <code>--sdlc-mode</code>, <code>--stage</code>, <code>--subsystem</code>, <code>--target-repo</code>, <code>--type</code>, <code>--why</code>, <code>--workspace-repo</code>.</p>
 <h2 id="gald3r-task-archive">gald3r task archive<a class="headerlink" href="#gald3r-task-archive" title="Permanent link">&para;</a></h2>
 <p>Move finished tasks out of the active list into .gald3r/archive/tasks/</p>
 <pre><code class="language-text">gald3r task archive [flags]
@@ -1907,7 +1916,7 @@
 </code></pre>
 <p>Command flags include <code>--coverage-file</code>, <code>--into</code>, <code>--reason</code>.</p>
 <h2 id="gald3r-task-delete">gald3r task delete<a class="headerlink" href="#gald3r-task-delete" title="Permanent link">&para;</a></h2>
-<p>Permanently remove a task filed in the wrong project (routing error) -- requires --reason</p>
+<p>Mark a row deleted while preserving its history and number.</p>
 <pre><code class="language-text">gald3r task delete TASK_ID [flags]
 </code></pre>
 <p>Command flags include <code>--apply</code>, <code>--json</code>, <code>--reason</code>, <code>--reason-file</code>.</p>
@@ -1999,6 +2008,11 @@
 <pre><code class="language-text">gald3r task subsystems [flags]
 </code></pre>
 <p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-task-undelete">gald3r task undelete<a class="headerlink" href="#gald3r-task-undelete" title="Permanent link">&para;</a></h2>
+<p>Restore a deleted row with its original number and history.</p>
+<pre><code class="language-text">gald3r task undelete TASK_ID [flags]
+</code></pre>
+<p>Command flags include <code>--decision-reference</code>, <code>--decision-sha256</code>, <code>--json</code>.</p>
 <h2 id="gald3r-task-update">gald3r task update<a class="headerlink" href="#gald3r-task-update" title="Permanent link">&para;</a></h2>
 <p>Update a task's status</p>
 <pre><code class="language-text">gald3r task update TASK_ID [flags]

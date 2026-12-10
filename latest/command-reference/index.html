@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://docs.gald3r.ai/6/command-reference/">
+        <link rel="canonical" href="https://gald3r.ai/6/command-reference/">
       
       
       
@@ -1504,7 +1504,7 @@
 
 
 <h1 id="release-command-reference">Release command reference<a class="headerlink" href="#release-command-reference" title="Permanent link">&para;</a></h1>
-<p>The v6 CLI registers 981 command paths beneath <code>gald3r</code>, including command groups and hidden compatibility entries. The 161 groups below cover visible paths. Aliases and flags do not count as commands.</p>
+<p>The v6 CLI registers 1,012 command paths beneath <code>gald3r</code>, including command groups and hidden compatibility entries. The 165 groups below cover visible paths. Aliases and flags do not count as commands.</p>
 <p><a href="../install/">Install</a> · <a href="../upgrade-from-v5/">Upgrade from v5</a> · <a href="../cli/changes/">Changes since v5.1.5</a></p>
 <ul>
 <li><a href="../cli/ref-acp/"><code>gald3r acp</code></a> — Stdio&lt;-&gt;resident ACP bridge for editors (Zed and other ACP hosts) -- no separate agent process per editor session.</li>
@@ -1520,7 +1520,7 @@
 <li><a href="../cli/ref-broadcast/"><code>gald3r broadcast</code></a> — Show cached Gald3r Labs vendor broadcast alerts (release notices, advisories).</li>
 <li><a href="../cli/ref-browser/"><code>gald3r browser</code></a> — Drive a real headless Chrome/Chromium browser (chromedp, or Lightpanda via --backend) -- open pages, run a scripted step session, or hand a task to the model-driven agent loop.</li>
 <li><a href="../cli/ref-bug/"><code>gald3r bug</code></a> — Log a defect the moment you find it and keep it visible until it's actually fixed.</li>
-<li><a href="../cli/ref-chat/"><code>gald3r chat</code></a> — REFERENCE EXECUTOR: gald3r's built-in REPL agent loop. For the canonical interactive terminal agent, prefer gald3r_tui (execution plane) -- see the product boundary ADR.</li>
+<li><a href="../cli/ref-chat/"><code>gald3r chat</code></a> — Use the built-in reference chat loop. For interactive work, run the gald3r_tui program installed next to gald3r. See the product boundary ADR.</li>
 <li><a href="../cli/ref-claim/"><code>gald3r claim</code></a> — Claim a task safely when multiple agents might grab the same one at once -- only one of them wins.</li>
 <li><a href="../cli/ref-codename/"><code>gald3r codename</code></a> — Manage the internal codename/nickname registry (.gald3r/config/CODENAMES.md).</li>
 <li><a href="../cli/ref-commandment/"><code>gald3r commandment</code></a> — Manage .gald3r/COMMANDMENTS.md's owner-editable numbered list of guiding principles.</li>
@@ -1537,6 +1537,7 @@
 <li><a href="../cli/ref-crash-stats/"><code>gald3r crash-stats</code></a> — See which of your Commands, Rules, Agents, Skills, and Hooks are actually firing during real sessions -- not just installed, but used</li>
 <li><a href="../cli/ref-db/"><code>gald3r db</code></a> — Keep your local task/bug database in sync with the .gald3r/ files.</li>
 <li><a href="../cli/ref-decision/"><code>gald3r decision</code></a> — Record a binding call once and stop re-litigating it.</li>
+<li><a href="../cli/ref-deleted/"><code>gald3r deleted</code></a> — Inspect recoverable board deletions.</li>
 <li><a href="../cli/ref-dependency-graph/"><code>gald3r dependency-graph</code></a> — See what's blocking what -- a visual map of task dependencies, the critical path, and which blocked tasks are stuck waiting</li>
 <li><a href="../cli/ref-doctor/"><code>gald3r doctor</code></a> — Diagnose your gald3r install -- a real, honest health check that never fabricates a green result.</li>
 <li><a href="../cli/ref-drift/"><code>gald3r drift</code></a> — Deterministic per-territory/per-dev task-claim drift scoring (g-skl-drift).</li>
@@ -1545,6 +1546,7 @@
 <li><a href="../cli/ref-feature/"><code>gald3r feature</code></a> — Validate the project's feature hierarchy.</li>
 <li><a href="../cli/ref-file/"><code>gald3r file</code></a> — Edit files without a shell escape layer: replace, write, apply, show.</li>
 <li><a href="../cli/ref-function-hook/"><code>gald3r function-hook</code></a> — Record authorship and consent for declarative function hooks</li>
+<li><a href="../cli/ref-games/"><code>gald3r games</code></a> — Play a terminal game or request another</li>
 <li><a href="../cli/ref-gfix/"><code>gald3r gfix</code></a> — Build, redact, review, and file a gald3r field report (the gfix v1 pipeline).</li>
 <li><a href="../cli/ref-gfix-harvest/"><code>gald3r gfix-harvest</code></a> — Client-side world_tree gfix-harvest wire surface: pull this project's own classified inbound issues.</li>
 <li><a href="../cli/ref-git/"><code>gald3r git</code></a> — Git workflow helpers: a trailer-free commit (clean-commit) and CODEOWNERS generation from subsystem specs (codeowners-gen).</li>
@@ -1595,6 +1597,7 @@
 <li><a href="../cli/ref-onboard/"><code>gald3r onboard</code></a> — Get a new project fully set up in one command -- scaffold, pick a workflow, install a curated skill set, and link it to related projects. Safe to re-run, and works offline.</li>
 <li><a href="../cli/ref-org/"><code>gald3r org</code></a> — Manage the remembered default world_tree org for verbs that need one (e.g. <code>languages pack publish</code>).</li>
 <li><a href="../cli/ref-output/"><code>gald3r output</code></a> — SERIALIZE/VALIDATE/EXPORT a gald3r report envelope as JSON or TOON.</li>
+<li><a href="../cli/ref-owner-retry/"><code>gald3r owner-retry</code></a> — Record the owner's approval of one more attempt on a parked item.</li>
 <li><a href="../cli/ref-pack/"><code>gald3r pack</code></a> — Export the .gald3r/ tree as a checksummed, credential-free archive for migration or world_tree sync bootstrap.</li>
 <li><a href="../cli/ref-parity-audit/"><code>gald3r parity-audit</code></a> — Compare the live gald3r CLI's verb tree against the gald3r-agent 0.2.0 reference verb set.</li>
 <li><a href="../cli/ref-pers/"><code>gald3r pers</code></a> — Give your agent a distinct voice and style -- switch between personality packs, or customize your own.</li>
@@ -1637,6 +1640,7 @@
 <li><a href="../cli/ref-skill-pack/"><code>gald3r skill-pack</code></a> — Add optional bundles of skills to your agent -- browse, install, remove, or customize a skill pack.</li>
 <li><a href="../cli/ref-skills-lock/"><code>gald3r skills-lock</code></a> — Verify your installed skills haven't been tampered with, using a signed checksum lockfile.</li>
 <li><a href="../cli/ref-status/"><code>gald3r status</code></a> — See where your project actually stands at a glance.</li>
+<li><a href="../cli/ref-sto/"><code>gald3r sto</code></a> — Inspect and sync the project's sto engine.</li>
 <li><a href="../cli/ref-subsystem/"><code>gald3r subsystem</code></a> — Validate and regenerate the project's subsystem hierarchy.</li>
 <li><a href="../cli/ref-swarm/"><code>gald3r swarm</code></a> — Split a big batch of work across several agents running in parallel.</li>
 <li><a href="../cli/ref-sync-status/"><code>gald3r sync-status</code></a> — Show local versus world_tree task/bug counts per board (read-only).</li>

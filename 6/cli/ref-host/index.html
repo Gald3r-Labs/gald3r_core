@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://docs.gald3r.ai/6/cli/ref-host/">
+        <link rel="canonical" href="https://gald3r.ai/6/cli/ref-host/">
       
       
       
@@ -1520,6 +1520,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#gald3r-host-hold" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r host hold
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#gald3r-host-projects" class="md-nav__link">
     <span class="md-ellipsis">
       gald3r host projects
@@ -1538,9 +1547,27 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#gald3r-host-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r host release
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#gald3r-host-serve" class="md-nav__link">
     <span class="md-ellipsis">
       gald3r host serve
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-host-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r host start
     </span>
   </a>
   
@@ -1639,6 +1666,11 @@
 <pre><code class="language-text">gald3r host gfix [flags]
 </code></pre>
 <p>Command flags include <code>--json</code>.</p>
+<h2 id="gald3r-host-hold">gald3r host hold<a class="headerlink" href="#gald3r-host-hold" title="Permanent link">&para;</a></h2>
+<p>Hold new host starts for a bounded maintenance window.</p>
+<pre><code class="language-text">gald3r host hold [flags]
+</code></pre>
+<p>Command flags include <code>--for</code>, <code>--reason</code>.</p>
 <h2 id="gald3r-host-projects">gald3r host projects<a class="headerlink" href="#gald3r-host-projects" title="Permanent link">&para;</a></h2>
 <p>List every project the machine-global gald3r host's install registry knows about, with its current version and health.</p>
 <pre><code class="language-text">gald3r host projects [flags]
@@ -1649,21 +1681,30 @@
 <pre><code class="language-text">gald3r host register &lt;root&gt; [flags]
 </code></pre>
 <p>Command flags include <code>--autostart</code>.</p>
+<h2 id="gald3r-host-release">gald3r host release<a class="headerlink" href="#gald3r-host-release" title="Permanent link">&para;</a></h2>
+<p>Clear the host startup hold.</p>
+<pre><code class="language-text">gald3r host release [flags]
+</code></pre>
 <h2 id="gald3r-host-serve">gald3r host serve<a class="headerlink" href="#gald3r-host-serve" title="Permanent link">&para;</a></h2>
 <p>Run the machine-global gald3r host: acquire the singleton and run the supervisor loop until stopped.</p>
 <pre><code class="language-text">gald3r host serve [flags]
 </code></pre>
 <p>Command flags include <code>--check</code>, <code>--foreground</code>.</p>
+<h2 id="gald3r-host-start">gald3r host start<a class="headerlink" href="#gald3r-host-start" title="Permanent link">&para;</a></h2>
+<p>Start the machine host in the background.</p>
+<pre><code class="language-text">gald3r host start [flags]
+</code></pre>
+<p>Command flags include <code>--ignore-hold</code>.</p>
 <h2 id="gald3r-host-status">gald3r host status<a class="headerlink" href="#gald3r-host-status" title="Permanent link">&para;</a></h2>
 <p>Report whether the machine-global gald3r host is currently running.</p>
 <pre><code class="language-text">gald3r host status [flags]
 </code></pre>
-<p>Command flags include <code>--json</code>.</p>
+<p>Command flags include <code>--json</code>, <code>--verbose</code>.</p>
 <h2 id="gald3r-host-stop">gald3r host stop<a class="headerlink" href="#gald3r-host-stop" title="Permanent link">&para;</a></h2>
 <p>Gracefully stop the running machine-global gald3r host.</p>
 <pre><code class="language-text">gald3r host stop [flags]
 </code></pre>
-<p>Command flags include <code>--wait</code>.</p>
+<p>Command flags include <code>--hold-for</code>, <code>--wait</code>.</p>
 <h2 id="gald3r-host-upgrades">gald3r host upgrades<a class="headerlink" href="#gald3r-host-upgrades" title="Permanent link">&para;</a></h2>
 <p>List the background upgrade queue -- recomputed live from the install registry (ADR-R11 step 2d-4).</p>
 <pre><code class="language-text">gald3r host upgrades [flags]

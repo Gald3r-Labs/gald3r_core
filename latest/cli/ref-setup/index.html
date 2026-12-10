@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://docs.gald3r.ai/6/cli/ref-setup/">
+        <link rel="canonical" href="https://gald3r.ai/6/cli/ref-setup/">
       
       
       
@@ -1493,6 +1493,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#gald3r-setup-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r setup join
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#gald3r-setup-stamp-interpreter" class="md-nav__link">
     <span class="md-ellipsis">
       gald3r setup stamp-interpreter
@@ -1526,6 +1535,11 @@
 <pre><code class="language-text">gald3r setup [flags]
 </code></pre>
 <p>Command flags include <code>--autonomy</code>, <code>--dry-run</code>, <code>--old-boards</code>, <code>--owner-name</code>, <code>--platform</code>, <code>--root</code>, <code>--scaffold</code>, <code>--sdlc</code>, <code>--workspace</code>.</p>
+<h2 id="gald3r-setup-join">gald3r setup join<a class="headerlink" href="#gald3r-setup-join" title="Permanent link">&para;</a></h2>
+<p>Join an existing company board using your own World Tree sign-in.</p>
+<pre><code class="language-text">gald3r setup join PROJECT_UUID [flags]
+</code></pre>
+<p>Command flags include <code>--org-id</code>, <code>--reconcile-import</code>, <code>--root</code>.</p>
 <h2 id="gald3r-setup-stamp-interpreter">gald3r setup stamp-interpreter<a class="headerlink" href="#gald3r-setup-stamp-interpreter" title="Permanent link">&para;</a></h2>
 <p>Stamp the host's Python interpreter into installed hook trigger configs (on Windows this only rewrites .claude/settings.json to pythonw -- every other config is a no-op)</p>
 <pre><code class="language-text">gald3r setup stamp-interpreter [flags]

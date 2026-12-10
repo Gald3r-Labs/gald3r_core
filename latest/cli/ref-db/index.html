@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://docs.gald3r.ai/6/cli/ref-db/">
+        <link rel="canonical" href="https://gald3r.ai/6/cli/ref-db/">
       
       
       
@@ -1529,6 +1529,33 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#gald3r-db-break-glass" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r db break-glass
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-db-break-glass-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r db break-glass query
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-db-break-glass-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r db break-glass run
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#gald3r-db-filing-policy" class="md-nav__link">
     <span class="md-ellipsis">
       gald3r db filing-policy
@@ -1577,6 +1604,15 @@
   <a href="#gald3r-db-import-markdown-history" class="md-nav__link">
     <span class="md-ellipsis">
       gald3r db import-markdown-history
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-db-missing-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r db missing-projects
     </span>
   </a>
   
@@ -1640,6 +1676,24 @@
   <a href="#gald3r-db-relink-workspace-repos" class="md-nav__link">
     <span class="md-ellipsis">
       gald3r db relink-workspace-repos
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-db-remove-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r db remove-project
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gald3r-db-rename-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r db rename-project
     </span>
   </a>
   
@@ -1833,6 +1887,20 @@
 <pre><code class="language-text">gald3r db backups [--all] [flags]
 </code></pre>
 <p>Command flags include <code>--all</code>, <code>--json</code>.</p>
+<h2 id="gald3r-db-break-glass">gald3r db break-glass<a class="headerlink" href="#gald3r-db-break-glass" title="Permanent link">&para;</a></h2>
+<p>EMERGENCY ONLY: read or change the local PostgreSQL board database with raw SQL (logged; a write needs a backup and --apply).</p>
+<pre><code class="language-text">gald3r db break-glass [flags]
+</code></pre>
+<h2 id="gald3r-db-break-glass-query">gald3r db break-glass query<a class="headerlink" href="#gald3r-db-break-glass-query" title="Permanent link">&para;</a></h2>
+<p>Read rows as gald3r_breakglass_read in a READ ONLY transaction.</p>
+<pre><code class="language-text">gald3r db break-glass query [sql] [flags]
+</code></pre>
+<p>Command flags include <code>--actor</code>, <code>--limit</code>, <code>--stdin</code>.</p>
+<h2 id="gald3r-db-break-glass-run">gald3r db break-glass run<a class="headerlink" href="#gald3r-db-break-glass-run" title="Permanent link">&para;</a></h2>
+<p>Run INSERT, UPDATE or DELETE: show the rows it changes and roll back; with --apply ask, back up, run again and commit.</p>
+<pre><code class="language-text">gald3r db break-glass run [sql] [--apply] [--yes] [flags]
+</code></pre>
+<p>Command flags include <code>--actor</code>, <code>--apply</code>, <code>--limit</code>, <code>--stdin</code>, <code>--yes</code>.</p>
 <h2 id="gald3r-db-filing-policy">gald3r db filing-policy<a class="headerlink" href="#gald3r-db-filing-policy" title="Permanent link">&para;</a></h2>
 <p>Show or change a project's filing policy (filing_gate, backlog_freeze, fit_out) in the local PostgreSQL database.</p>
 <pre><code class="language-text">gald3r db filing-policy [flags]
@@ -1862,6 +1930,11 @@
 <pre><code class="language-text">gald3r db import-markdown-history [flags]
 </code></pre>
 <p>Command flags include <code>--apply</code>, <code>--json</code>.</p>
+<h2 id="gald3r-db-missing-projects">gald3r db missing-projects<a class="headerlink" href="#gald3r-db-missing-projects" title="Permanent link">&para;</a></h2>
+<p>List the projects of the database and the roots of the machine host registry whose folder is gone; --unregister-host removes such roots from the host registry.</p>
+<pre><code class="language-text">gald3r db missing-projects [--unregister-host [--host-root &lt;root&gt;]... [--apply]] [flags]
+</code></pre>
+<p>Command flags include <code>--apply</code>, <code>--host-root</code>, <code>--unregister-host</code>.</p>
 <h2 id="gald3r-db-move-project-account">gald3r db move-project-account<a class="headerlink" href="#gald3r-db-move-project-account" title="Permanent link">&para;</a></h2>
 <p>Move a project of the local PostgreSQL database to another account (every row, one transaction).</p>
 <pre><code class="language-text">gald3r db move-project-account --project &lt;uuid&gt; --to-account &lt;uuid&gt; --actor &lt;uuid&gt; [--yes] [flags]
@@ -1896,6 +1969,16 @@
 <pre><code class="language-text">gald3r db relink-workspace-repos --project &lt;uuid&gt; --actor &lt;uuid&gt; [--yes] [flags]
 </code></pre>
 <p>Command flags include <code>--actor</code>, <code>--project</code>, <code>--yes</code>.</p>
+<h2 id="gald3r-db-remove-project">gald3r db remove-project<a class="headerlink" href="#gald3r-db-remove-project" title="Permanent link">&para;</a></h2>
+<p>Remove one project and every row that belongs to it from the local PostgreSQL database (dry run until --apply; backup first).</p>
+<pre><code class="language-text">gald3r db remove-project --project &lt;uuid|name&gt; [--allow-shared] [--apply] [--yes] [flags]
+</code></pre>
+<p>Command flags include <code>--actor</code>, <code>--allow-shared</code>, <code>--apply</code>, <code>--even-if-present</code>, <code>--project</code>, <code>--yes</code>.</p>
+<h2 id="gald3r-db-rename-project">gald3r db rename-project<a class="headerlink" href="#gald3r-db-rename-project" title="Permanent link">&para;</a></h2>
+<p>Rename a project in every place its name is kept: PostgreSQL, .gald3r/.identity, link_topology.md and the controller's manifest.</p>
+<pre><code class="language-text">gald3r db rename-project --name &lt;new name&gt; [--project &lt;uuid|name&gt; | --root &lt;folder&gt;] [--workspace-name &lt;name&gt;] [--apply] [flags]
+</code></pre>
+<p>Command flags include <code>--actor</code>, <code>--allow-duplicate-name</code>, <code>--apply</code>, <code>--name</code>, <code>--project</code>, <code>--root</code>, <code>--workspace-name</code>, <code>--yes</code>.</p>
 <h2 id="gald3r-db-render-history">gald3r db render-history<a class="headerlink" href="#gald3r-db-render-history" title="Permanent link">&para;</a></h2>
 <p>Write complete status_history and op_log snapshots to .gald3r/history/</p>
 <pre><code class="language-text">gald3r db render-history [flags]

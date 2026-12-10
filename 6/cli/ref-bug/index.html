@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://docs.gald3r.ai/6/cli/ref-bug/">
+        <link rel="canonical" href="https://gald3r.ai/6/cli/ref-bug/">
       
       
       
@@ -1673,6 +1673,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#gald3r-bug-undelete" class="md-nav__link">
+    <span class="md-ellipsis">
+      gald3r bug undelete
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#gald3r-bug-update" class="md-nav__link">
     <span class="md-ellipsis">
       gald3r bug update
@@ -1715,7 +1724,7 @@
 <p>Report a bug (alias: report)</p>
 <pre><code class="language-text">gald3r bug add TITLE [flags]
 </code></pre>
-<p>Command flags include <code>--ac</code>, <code>--acceptance-criteria-file</code>, <code>--allow-similar</code>, <code>--allow-unknown</code>, <code>--blame-check</code>, <code>--depends</code>, <code>--description</code>, <code>--description-file</code>, <code>--epic</code>, <code>--external-ref</code>, <code>--file</code>, <code>--fix-class</code>, <code>--json</code>, <code>--kind</code>, <code>--line</code>, <code>--milestone</code>, <code>--note</code>, <code>--note-file</code>, <code>--repro-at</code>, <code>--repro-repo</code>, <code>--sdlc-mode</code>, <code>--severity</code>, <code>--severity-score</code>, <code>--stage</code>, <code>--subsystem</code>, <code>--target-repo</code>, <code>--temp-patch</code>, <code>--user-authorized</code>, <code>--workspace-repo</code>.</p>
+<p>Command flags include <code>--ac</code>, <code>--acceptance-criteria-file</code>, <code>--allow-similar</code>, <code>--allow-unknown</code>, <code>--blame-check</code>, <code>--controller-only-reason</code>, <code>--depends</code>, <code>--description</code>, <code>--description-file</code>, <code>--epic</code>, <code>--external-ref</code>, <code>--file</code>, <code>--fix-class</code>, <code>--impacted</code>, <code>--json</code>, <code>--kind</code>, <code>--line</code>, <code>--member-item</code>, <code>--milestone</code>, <code>--note</code>, <code>--note-file</code>, <code>--repro-at</code>, <code>--repro-repo</code>, <code>--sdlc-mode</code>, <code>--severity</code>, <code>--severity-score</code>, <code>--stage</code>, <code>--subsystem</code>, <code>--target-repo</code>, <code>--temp-patch</code>, <code>--user-authorized</code>, <code>--workspace-repo</code>.</p>
 <h2 id="gald3r-bug-archive">gald3r bug archive<a class="headerlink" href="#gald3r-bug-archive" title="Permanent link">&para;</a></h2>
 <p>Move resolved bugs out of the active list into .gald3r/archive/bugs/</p>
 <pre><code class="language-text">gald3r bug archive [flags]
@@ -1741,7 +1750,7 @@
 </code></pre>
 <p>Command flags include <code>--coverage-file</code>, <code>--into</code>, <code>--reason</code>.</p>
 <h2 id="gald3r-bug-delete">gald3r bug delete<a class="headerlink" href="#gald3r-bug-delete" title="Permanent link">&para;</a></h2>
-<p>Permanently remove a bug filed in the wrong project (routing error) -- requires --reason</p>
+<p>Mark a row deleted while preserving its history and number.</p>
 <pre><code class="language-text">gald3r bug delete BUG_ID [flags]
 </code></pre>
 <p>Command flags include <code>--apply</code>, <code>--json</code>, <code>--reason</code>, <code>--reason-file</code>.</p>
@@ -1804,6 +1813,11 @@
 <pre><code class="language-text">gald3r bug stage BUG_ID --to STAGE [flags]
 </code></pre>
 <p>Command flags include <code>--json</code>, <code>--note</code>, <code>--reason</code>, <code>--reason-code</code>, <code>--to</code>.</p>
+<h2 id="gald3r-bug-undelete">gald3r bug undelete<a class="headerlink" href="#gald3r-bug-undelete" title="Permanent link">&para;</a></h2>
+<p>Restore a deleted row with its original number and history.</p>
+<pre><code class="language-text">gald3r bug undelete BUG_ID [flags]
+</code></pre>
+<p>Command flags include <code>--decision-reference</code>, <code>--decision-sha256</code>, <code>--json</code>.</p>
 <h2 id="gald3r-bug-update">gald3r bug update<a class="headerlink" href="#gald3r-bug-update" title="Permanent link">&para;</a></h2>
 <p>Update a bug's status/severity</p>
 <pre><code class="language-text">gald3r bug update BUG_ID [flags]

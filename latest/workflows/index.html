@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://docs.gald3r.ai/6/workflows/">
+        <link rel="canonical" href="https://gald3r.ai/6/workflows/">
       
       
         <link rel="prev" href="../upgrade-from-v5/">
@@ -786,6 +786,19 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Project workflows
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -797,6 +810,34 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#verify-a-shared-postgresql-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verify a shared PostgreSQL board
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1502,6 +1543,23 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#verify-a-shared-postgresql-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verify a shared PostgreSQL board
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -1522,6 +1580,9 @@
 <h1 id="choose-a-project-workflow">Choose a project workflow<a class="headerlink" href="#choose-a-project-workflow" title="Permanent link">&para;</a></h1>
 <p>Lite suits tracking work. Full guides a software change through implementation and review. Swarm coordinates implementation in worktrees. Use a single coder for the initial qualified Swarm configuration.</p>
 <p>Inspect the project's available settings with <code>gald3r config workflow --help</code>. To select Full from the project directory, run <code>gald3r config workflow full</code> and review the confirmation. The selection applies to the project and changes are recorded in its history. Per-task and per-bug workflow selection is planned for a later release.</p>
+<h2 id="verify-a-shared-postgresql-board">Verify a shared PostgreSQL board<a class="headerlink" href="#verify-a-shared-postgresql-board" title="Permanent link">&para;</a></h2>
+<p>Use a project linked to World Tree and sign in to an account with access to it. From the project directory, run <code>gald3r db world-tree-sync</code> to receive board changes and send local changes. To check one direction explicitly, use <code>--push-only</code> on the sending client and <code>--pull-only</code> on the receiving client. Run <code>gald3r db sync-status --verify</code> to inspect the result.</p>
+<p>For example, create a test task on one authorized client, push it and confirm it appears on the other client after pulling. Edit the shared board from the other side and repeat in reverse. <a href="../cli/ref-db/">Database and sync commands</a>.</p>
 
 
 
